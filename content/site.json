@@ -38,24 +38,27 @@
         "location": "Verona, NJ",
         "dates": "September 2023 – Present",
         "highlights": [
-          "Led digital transformation initiatives across HR, operations, compliance, and IT by implementing new systems, process improvements, and digital workflows.",
-          "Consolidated operational, financial, and personnel data from multiple spreadsheets into a centralized internal portal, streamlining administrative workflows and improving data accessibility and accuracy.",
-          "Conducted a comprehensive audit of SORA certification records to improve data integrity and regulatory compliance.",
-          "Designed, developed, and deployed an employee portal and administrative dashboard using AI-assisted development tools, centralizing HR resources, documentation, and administrative workflows.",
-          "Built and deployed a QR-based uniform inventory and checkout system within the internal portal, enabling supervisors to scan item-specific QR codes and track inventory in real time.",
-          "Provided end-user IT support across hardware, software, mobile devices, printers, and business applications, including deployment, configuration, troubleshooting, and user training.",
-          "Created SOPs, HR policies, technical documentation, and training materials to standardize internal processes and support technology adoption."
+          "Spearheaded digital transformation initiatives across HR, operations, compliance, and IT, centralizing operational, financial, and personnel data while automating manual business processes.",
+          "Designed, developed, and deployed Sterling Edge, an integrated operations platform featuring employee, supervisor, administrative, and client-facing portals with role-based access controls and client access to security incident reports and invoices.",
+          "Transformed paper-based field reporting into a digital workflow supporting mobile submissions, automated PDF generation, photo and file attachments, and report tracking across employee and site records.",
+          "Oversee application deployment, cloud hosting, system configurations, data backups, and ongoing platform enhancements to support business operations.",
+          "Implemented a QR-based inventory management system to streamline uniform distribution and inventory tracking.",
+          "Provide IT support across hardware, software, mobile devices, printers, and business applications, including device management, deployment, configuration, and troubleshooting.",
+          "Develop SOPs, technical documentation, internal policies, and training materials to standardize business processes and support technology adoption."
         ]
       }
     ],
     "tools": {
       "AI & Digital Tools": [
         "Cursor",
+        "Grok Build",
         "ChatGPT",
         "Prompt Engineering",
         "Squarespace"
       ],
       "Business Systems": [
+        "Digital Transformation",
+        "Business Process Automation",
         "Google Workspace",
         "ADP Workforce Now"
       ],
@@ -70,10 +73,13 @@
         "Microsoft Office"
       ],
       "Technical": [
+        "Render (cloud-hosting)",
         "PC Hardware & Troubleshooting",
         "Jamf Now"
       ],
       "Design & Media": [
+        "User Interface Design",
+        "User Experience (UX)",
         "Adobe Photoshop",
         "Adobe Premiere Pro",
         "Canva"

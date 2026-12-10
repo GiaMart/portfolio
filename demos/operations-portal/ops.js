@@ -1,10 +1,10 @@
 const FORM_LABELS = {
-  uniform: "Uniform Request",
-  id_card: "ID Card Request",
+  uniform: "Uniforms",
+  id_card: "ID Card",
   contact_update: "Updated Contact / Address",
   emergency_contact: "Emergency Contact Update",
-  more_hours: "Request More Hours",
-  sora_update: "SORA License Update",
+  more_hours: "More Hours",
+  sora_update: "SORA Card Update",
   license_update: "Driver's License / Carry Permit",
 };
 
@@ -460,7 +460,7 @@ function bindReportPills() {
       renderReportTable(btn.dataset.report);
     });
   });
-  renderReportTable("incidents");
+  renderReportTable("roster");
 }
 
 let filters = { form_type: "", status: "", site_name: "" };
@@ -481,7 +481,9 @@ function statusLabel(status) {
 function filteredSubmissions() {
   return SUBMISSIONS.filter((row) => {
     if (filters.form_type && row.form_type !== filters.form_type) return false;
-    if (filters.status && row.status !== filters.status) return false;
+    if (filters.status === "pending") {
+      if (row.status !== "new" && row.status !== "in_progress") return false;
+    } else if (filters.status && row.status !== filters.status) return false;
     if (filters.site_name && row.site_name !== filters.site_name) return false;
     return true;
   });
@@ -506,13 +508,12 @@ function armedBadge(label) {
 
 function guardCell(row) {
   const flags = [];
-  if (row.sweater_issued) flags.push('<span class="badge badge-sweater-issued">Sweater issued</span>');
+  if (row.sweater_issued) flags.push('<span class="badge badge-sweater-issued">Sweater</span>');
   return `${esc(row.first_name)} ${esc(row.last_name)}${flags.length ? `<div class="mt-1">${flags.join(" ")}</div>` : ""}`;
 }
 
 function siteCell(row) {
-  const special = row.special_uniform ? '<span class="badge badge-special-uniform ms-1">Special</span>' : "";
-  return `<span class="site-hint"><strong>${esc(row.site_name)}</strong>${special}</span>`;
+  return `<span class="site-hint"><strong>${esc(row.site_name)}</strong></span>`;
 }
 
 function setNavActive(view) {

@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
 # Bump when css/style.css changes so browsers & GitHub Pages pick up layout updates.
-STYLE_VERSION = "20260312i"
+STYLE_VERSION = "20261210c"
 
 LINKEDIN_SVG = """<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -23,12 +23,12 @@ PROJECT_TEXT = {
     ],
     "uniform-inventory-tracking-2": [
         "Skills: Cursor · Flask · SQLite · Render · SMTP",
-        "Evolution: Version 1 proved QR checkout and alerts in Google Sheets. Uniform Inventory Tracking 2.0 lives inside the operations portal — same database as employee uniform requests, guard history, and stock-room takeouts.",
+        "Evolution: Version 1 provided QR checkout and alerts in Google Sheets. Uniform Inventory Tracking 2.0 lives inside the operations portal — same database as employee uniform requests, guard history, and stock-room takeouts.",
         "Uniforms dashboard: SKUs tracked, total on hand, low/out counts, pending requests with pack chips, recent takeouts, and size charts — the ops home screen for uniform inventory.",
         "Inventory module: Full SKU table with starting/restock/takeout/adjust columns, reorder thresholds, restock log, takeout log, and a secret stock-room QR link for no-login checkout from the Verona uniform room.",
         "Employee form: Guards submit uniform requests from the employee portal — site picker, armed/unarmed, reason, item sizes with out-of-stock labels, and sweater field for eligible sites only. Submissions land in the admin portal queue.",
-        "Portal integration: When guards submit uniform requests, HR sees them in the portal queue. Rows highlight in purple for special-uniform sites (custom to specific site). Rows highlight in red when a guard already received a one-time item — like a sweater — so staff do not double-issue.",
-        "Sweater rules: Only certain sites can request a sweater in the employee portal. The demo form includes Essex Green (regular) and Newark Academy (sweater-eligible) so visitors can see the sweater field appear when an eligible site is selected. Guards get one sweater; the form explains the policy and HR can review exceptions in the notes.",
+        "Portal integration: When guards submit uniform requests, HR sees them in the portal queue. Rows highlight in purple for special-order sites. Rows highlight in red when a guard already received a sweater or jacket — usually only one of each — so staff do not double-issue.",
+        "Sweater rules: Only certain sites can request a sweater in the employee portal. The demo form includes Essex Green (regular) and Newark Academy (sweater-eligible) so visitors can see the sweater field appear when an eligible site is selected. Guards get one sweater and one jacket; the form explains the policy and HR can review exceptions in the notes.",
         "Stock alert emails: When inventory newly hits low or out of stock, the system emails Office Administrator automatically with a branded alert listing affected sizes. Seasonal items respect in-season rules so winter skully alerts do not fire in July.",
         "How I used AI: Cursor helped wire inventory mutations to alert checks, portal row highlighting, and sweater site logic. I owned thresholds, eligible sites, and the HR workflow.",
     ],
@@ -38,12 +38,9 @@ PROJECT_TEXT = {
         "Form Submissions: Integrated Google Forms for ID card requests, personal info updates, and onboarding data.",
         "Reduced back-and-forth with HR and management by streamlining common employee requests.",
     ],
-    "scheduling-automation": [
-        "Skills: Google Forms · Zapier · Google Calendar · Google Sheets · Workflow Automation",
-        "Automated Callouts & Hour Requests",
-        "I created two Google Forms to simplify time-sensitive scheduling communications:",
-        "One for supervisors to report sick days",
-        "One for employees to request additional hours",
+    "sterling-edge": [
+        "Sterling Edge is the live platform at Sterling Securities — office operations, the guard portal, and uniform inventory in one system.",
+        "The versions below start with the current portals and step back to the original Google Sheets and Google Sites tools.",
     ],
     "employee-portal-2": [
         "Skills: Cursor · ChatGPT · Prompt Engineering · Flask · SQLite · Render",
@@ -56,11 +53,11 @@ PROJECT_TEXT = {
         "Skills: Cursor · ChatGPT · Prompt Engineering · Flask · SQLite · Render",
         "The problem: Sterling ran on spreadsheets and disconnected tools — and supervisors still filled out incident reports, disciplinary write-ups, and log sheets on pen and paper. Guards, client sites, billing, SORA certifications, uniforms, and employee requests had no single source of truth.",
         "My approach: I mapped the ops workflow with leadership, then built the admin app iteratively in Cursor with AI — database schema, Flask routes, Bootstrap UI, role-based permissions, and production deployment on Render with separate employee and admin domains.",
-        "Field reporting: Supervisors now fill out incident reports, write-ups, and log sheets from their phones in the field instead of paper forms. For sites that require daily logs, we set up site-specific log types and scheduled email times so completed logs go automatically to the property manager — no manual forwarding.",
-        "What's included: Operations dashboard with pay calendar, SORA watch, billing snapshot, and portal queue (armed status, special-uniform sites, sweater/jacket flags), client and site management, guard roster with assignments and shifts, sick time tracking, SORA compliance, uniform inventory with QR stock-room checkout, billing (invoices, oldest open, deposits, all payments), Website queue for public careers and business inquiries, supervisor mobile reporting, site-specific log queues with auto-email to property managers (e.g. Wayne Mall, Castle Ridge), documents and printables, equipment registry, system status dashboard, and an employee portal submission queue with completed-by tracking.",
         "Access control: Role-based sign-in accounts — IT full admin, HR for portal submissions, Finance for invoices and billing, supervisors for field reports, and view-only access where needed.",
         "Deployment: Live on Render with Gunicorn and persistent storage. Email notifications fire when employees submit portal requests or incident reports.",
         "How I used AI: Cursor helped me scaffold routes, debug SQL, refine templates, and iterate quickly. I owned the requirements, UX, and testing — AI accelerated the build.",
+        "Field reporting: Supervisors and guards fill out incident reports, write-ups, log sheets, and shift changes on a short form. Saving it generates a formatted PDF the office can print or email. For sites that require daily logs, completed logs can also go automatically to the property manager.",
+        "What's included: Operations dashboard with pay calendar, SORA watch, billing snapshot, and portal queue (armed status, special-order rows, previously issued sweater or jacket flags), client and site management, guard roster, sick time tracking, SORA compliance, uniform inventory with QR stock-room checkout, billing (invoices, Oldest, deposits, all payments), Website queue for public careers and business inquiries, supervisor mobile reporting, Wayne Mall and Castle Ridge Plaza queues, documents and the Reports export page, equipment registry, system status dashboard, and an employee portal submission queue with completed-by tracking.",
     ],
     "sterling-website": [
         "Skills: Squarespace · Web Design · Branding · Content Strategy",
@@ -90,6 +87,9 @@ PROJECT_DEMO_INTRO = {
         "Skills: Cursor · ChatGPT · Prompt Engineering · Flask · SQLite · Render",
         "The problem: Sterling ran on spreadsheets and disconnected tools — and supervisors still filled out incident reports, disciplinary write-ups, and log sheets on pen and paper. Guards, client sites, billing, SORA certifications, uniforms, and employee requests had no single source of truth.",
         "My approach: I mapped the ops workflow with leadership, then built the admin app iteratively in Cursor with AI — database schema, Flask routes, Bootstrap UI, role-based permissions, and production deployment on Render with separate employee and admin domains.",
+        "Access control: Role-based sign-in accounts — IT full admin, HR for portal submissions, Finance for invoices and billing, supervisors for field reports, and view-only access where needed.",
+        "Deployment: Live on Render with Gunicorn and persistent storage. Email notifications fire when employees submit portal requests or incident reports.",
+        "How I used AI: Cursor helped me scaffold routes, debug SQL, refine templates, and iterate quickly. I owned the requirements, UX, and testing — AI accelerated the build.",
     ],
     "sterling-website-2": [
         "Skills: Cursor · HTML · CSS · JavaScript · Flask API",
@@ -97,18 +97,13 @@ PROJECT_DEMO_INTRO = {
     ],
     "uniform-inventory-tracking-2": [
         "Skills: Cursor · Flask · SQLite · Render · SMTP",
-        "Evolution: Version 1 proved QR checkout and alerts in Google Sheets. Uniform Inventory Tracking 2.0 lives inside the operations portal — same database as employee uniform requests, guard history, and stock-room takeouts.",
+        "Evolution: Version 1 provided QR checkout and alerts in Google Sheets. Uniform Inventory Tracking 2.0 lives inside the operations portal — same database as employee uniform requests, guard history, and stock-room takeouts.",
     ],
 }
 
 PROJECT_DEMO_OUTRO = {
     "employee-portal-2": [
         "Why this matters: This project shows how someone with operations and IT knowledge can ship production software by combining clear problem-solving with AI-assisted development — not by writing every line of code from scratch.",
-    ],
-    "operations-portal": [
-        "Access control: Role-based sign-in accounts — IT full admin, HR for portal submissions, Finance for invoices and billing, supervisors for field reports, and view-only access where needed.",
-        "Deployment: Live on Render with Gunicorn and persistent storage. Email notifications fire when employees submit portal requests or incident reports.",
-        "How I used AI: Cursor helped me scaffold routes, debug SQL, refine templates, and iterate quickly. I owned the requirements, UX, and testing — AI accelerated the build.",
     ],
     "sterling-website-2": [
         "How I used AI: Cursor helped structure pages, refine responsive CSS, and wire form validation and phone masking. I owned content, branding, and production testing.",
@@ -122,7 +117,7 @@ PROJECT_DEMO_OUTRO = {
 PROJECT_DEMOS = {
     "employee-portal-2": [
         {
-            "path": "demos/employee-portal-2/index.html",
+            "path": "demos/employee-portal-2/index.html?v=5",
             "heading": "Try the employee portal",
             "note": "Submissions are simulated. Sample data only.",
             "paragraphs": [
@@ -130,7 +125,7 @@ PROJECT_DEMOS = {
             ],
         },
         {
-            "path": "demos/employee-portal-2/index.html?view=uniform-form",
+            "path": "demos/employee-portal-2/index.html?v=5&view=uniform-form",
             "heading": "Uniform request form",
             "note": "Select Newark Academy in the site picker to reveal the sweater size field.",
             "lazy": False,
@@ -141,22 +136,20 @@ PROJECT_DEMOS = {
     ],
     "operations-portal": [
         {
-            "path": "demos/operations-portal/index.html",
+            "path": "demos/operations-portal/index.html?v=23",
             "heading": "Try the operations portal",
             "note": "Sample data only — status changes apply for this session.",
             "paragraphs": [
-                "Field reporting: Supervisors now fill out incident reports, write-ups, and log sheets from their phones in the field instead of paper forms. For sites that require daily logs, we set up site-specific log types and scheduled email times so completed logs go automatically to the property manager — no manual forwarding.",
-                "What's included: Operations dashboard with pay calendar, SORA watch, billing snapshot, and portal queue (armed status, special-uniform sites, sweater/jacket flags), client and site management, guard roster with assignments and shifts, sick time tracking, SORA compliance, uniform inventory with QR stock-room checkout, billing, supervisor mobile reporting, site-specific log queues, documents and printables, equipment registry, system status dashboard, and an employee portal submission queue with completed-by tracking.",
+                "Field reporting: Supervisors and guards fill out incident reports, write-ups, log sheets, and shift changes on a short form. Saving it generates a formatted PDF the office can print or email. For sites that require daily logs, completed logs can also go automatically to the property manager.",
+                "What's included: Operations dashboard with pay calendar, SORA watch, billing snapshot, and portal queue (armed status, special-order rows, previously issued sweater or jacket flags), client and site management, guard roster, sick time tracking, SORA compliance, uniform inventory with QR stock-room checkout, billing (invoices, Oldest, deposits, all payments), supervisor mobile reporting, Wayne Mall and Castle Ridge Plaza queues, documents and the Reports export page, equipment registry, system status dashboard, and an employee portal submission queue with completed-by tracking.",
             ],
         },
         {
-            "path": "demos/operations-portal/index.html?view=website",
-            "heading": "Website inquiries queue",
-            "note": "Applications and business leads from sterlingsecurityguards.com.",
+            "path": "demos/operations-portal/index.html?v=23&view=report-sample",
+            "heading": "Field Reports",
+            "note_prose": True,
+            "note": "Incident Reports, Disciplinary Reports, and Log Sheets are simple forms that can be completed by a Supervisor out on the field. They utilize supervisor specific phones from Sterling to fill out forms while doing their site visits. Then in the office queue, we can review those reports which generates a nicely formatted PDF that can be printed, emailed, and downloaded. Supervisors can attach photos, videos, documents, etc. that will be attached to the report. Reports & attachments will be saved in a guard and site's profile if they are mentioned in the report.",
             "lazy": False,
-            "paragraphs": [
-                "Website queue: Careers and consultation forms on the public site POST into the operations portal. HR and office staff review Applications and Businesses tabs — the same database as portal submissions, not a separate spreadsheet.",
-            ],
         },
     ],
     "sterling-website-2": [
@@ -180,7 +173,7 @@ PROJECT_DEMOS = {
             ],
         },
         {
-            "path": "demos/operations-portal/index.html?view=website",
+            "path": "demos/operations-portal/index.html?v=23&view=website",
             "heading": "Where applications land",
             "note": "Operations Portal → Website.",
             "lazy": False,
@@ -191,7 +184,7 @@ PROJECT_DEMOS = {
     ],
     "uniform-inventory-tracking-2": [
         {
-            "path": "demos/operations-portal/index.html?view=uniforms&uniformTab=dashboard",
+            "path": "demos/operations-portal/index.html?v=23&view=uniforms&uniformTab=dashboard",
             "heading": "Uniforms dashboard",
             "note": "Staff → Uniforms → Dashboard.",
             "lazy": False,
@@ -201,7 +194,7 @@ PROJECT_DEMOS = {
             ],
         },
         {
-            "path": "demos/operations-portal/index.html?view=uniforms&uniformTab=inventory",
+            "path": "demos/operations-portal/index.html?v=23&view=uniforms&uniformTab=inventory",
             "heading": "Inventory table",
             "note": "Full SKU grid with filters and adjust actions.",
             "lazy": False,
@@ -211,17 +204,17 @@ PROJECT_DEMOS = {
             ],
         },
         {
-            "path": "demos/operations-portal/index.html?view=list&form_type=uniform",
+            "path": "demos/operations-portal/index.html?v=23&view=list&form_type=uniform",
             "heading": "Portal submissions queue",
-            "note": "Purple rows = special-uniform sites. Red badge = sweater already issued.",
+            "note": "Purple rows = special order. Red = previously issued sweater or jacket.",
             "lazy": False,
             "paragraphs": [
-                "Portal integration: When guards submit uniform requests, HR sees them in the portal queue. Rows highlight in purple for special-uniform sites. Rows highlight in red when a guard already received a one-time item — like a sweater — so staff do not double-issue.",
-                "Sweater rules: Only certain sites can request a sweater in the employee portal. Guards get one sweater; the form explains the policy and HR can review exceptions in the notes.",
+                "Portal integration: When guards submit uniform requests, HR sees them in the portal queue. Purple rows are special order. Red marks a previously issued sweater or jacket so staff do not double-issue.",
+                "Sweater rules: Only certain sites can request a sweater in the employee portal. Guards get one sweater and one jacket; the form explains the policy and HR can review exceptions in the notes.",
             ],
         },
         {
-            "path": "demos/employee-portal-2/index.html?view=uniform-form",
+            "path": "demos/employee-portal-2/index.html?v=5&view=uniform-form",
             "heading": "Employee uniform request form",
             "note": "Submissions are simulated.",
             "lazy": False,
@@ -232,10 +225,19 @@ PROJECT_DEMOS = {
     ],
 }
 
+EDGE_VERSIONS = [
+    {"slug": "operations-portal", "label": "Operations Portal"},
+    {"slug": "uniform-inventory-tracking-2", "label": "Uniform Inventory 2.0"},
+    {"slug": "employee-portal-2", "label": "Employee Portal 2.0"},
+    {"slug": "uniform-inventory-tracking", "label": "Uniform Inventory", "group": "Originals"},
+    {"slug": "employee-portal", "label": "Employee Portal", "group": "Originals"},
+]
+EDGE_VERSION_SLUGS = {item["slug"] for item in EDGE_VERSIONS}
+
 RELATED_LINKS = {
-    "employee-portal-2": ("operations-portal.html", "Operations Portal — admin dashboard & submission queue"),
-    "operations-portal": ("employee-portal-2.html", "Employee Portal 2.0 — guard-facing portal"),
-    "sterling-website-2": ("operations-portal.html", "Operations Portal — Website inquiries queue"),
+    "employee-portal-2": ("#operations-portal", "Operations Portal — admin dashboard & submission queue"),
+    "operations-portal": ("#employee-portal-2", "Employee Portal 2.0 — guard-facing portal"),
+    "sterling-website-2": ("sterling-edge.html#operations-portal", "Sterling Edge — Operations Portal"),
     "sterling-website": ("sterling-website-2.html", "Sterling Securities Website 2.0 — custom site + portal intake"),
     "uniform-inventory-tracking-2": (
         "uniform-inventory-tracking.html",
@@ -250,7 +252,6 @@ RELATED_LINKS = {
 IMAGE_LAYOUT = {
     "uniform-inventory-tracking": ["dashboard", "mobile", "mobile", "mobile"],
     "employee-portal": ["browser", "browser"],
-    "scheduling-automation": ["dashboard"],
     "sterling-website": ["compare", "browser"],
 }
 
@@ -264,7 +265,6 @@ FRAME_TITLES = {
         "Sterling Employee Portal",
         "Request Forms",
     ],
-    "scheduling-automation": ["Form Responses · Google Sheets"],
     "sterling-website": [
         "Sterling Securities · Employment",
     ],
@@ -274,7 +274,6 @@ GALLERY_POLISH = {
     "uniform-inventory-tracking",
     "uniform-inventory-tracking-2",
     "employee-portal",
-    "scheduling-automation",
     "sterling-website",
 }
 
@@ -375,8 +374,8 @@ def uniform_inventory_2_gallery() -> str:
       <figure class="project-image project-image--dashboard">
         <div style="border:1px solid #e8e8e8;border-radius:12px;overflow:hidden;background:#fff;font-family:Segoe UI,Helvetica,Arial,sans-serif;">
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;padding:0.85rem 1rem;background:#f8fafc;border-bottom:1px solid #e8e8e8;font-size:0.82rem;color:#666;">
-            <span><span style="display:inline-block;width:0.85rem;height:0.85rem;border-radius:0.2rem;margin-right:0.35rem;background:rgba(124,58,237,0.45);vertical-align:-0.1rem;border:1px solid rgba(0,0,0,0.08);"></span> Special uniform site (purple)</span>
-            <span><span style="display:inline-block;width:0.85rem;height:0.85rem;border-radius:0.2rem;margin-right:0.35rem;background:rgba(220,38,38,0.45);vertical-align:-0.1rem;border:1px solid rgba(0,0,0,0.08);"></span> Sweater / one-time item already issued (red)</span>
+            <span><span style="display:inline-block;width:0.7rem;height:0.7rem;border-radius:0.15rem;margin-right:0.35rem;background:#7c3aed;vertical-align:-0.1rem;"></span> Special order</span>
+            <span><span style="display:inline-block;width:0.7rem;height:0.7rem;border-radius:0.15rem;margin-right:0.35rem;background:#dc2626;vertical-align:-0.1rem;"></span> Previously Issued Item</span>
           </div>
           <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
             <thead>
@@ -389,13 +388,13 @@ def uniform_inventory_2_gallery() -> str:
             <tbody>
               <tr style="background:rgba(124,58,237,0.12);">
                 <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Maria Santos</td>
-                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">ShopRite Verona <span style="display:inline-block;padding:0.15rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;background:#7c3aed;color:#fff;margin-left:0.25rem;">Special</span></td>
-                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;color:#666;font-size:0.82rem;">Special-uniform site</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">ShopRite Verona</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;"></td>
               </tr>
               <tr style="background:rgba(220,38,38,0.12);">
                 <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">James Rivera</td>
                 <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Citizens Bank Newark</td>
-                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;"><span style="display:inline-block;padding:0.15rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;background:#dc2626;color:#fff;">Sweater issued</span></td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;"><span style="display:inline-block;padding:0.15rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;background:#dc2626;color:#fff;">Sweater</span></td>
               </tr>
               <tr>
                 <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Tyler Brooks</td>
@@ -405,7 +404,7 @@ def uniform_inventory_2_gallery() -> str:
             </tbody>
           </table>
         </div>
-        <figcaption>Purple = special-uniform site. Red = guard already received a one-time item — prevents double-issuing sweaters.</figcaption>
+        <figcaption>Purple = special order. Red = previously issued sweater or jacket — prevents double-issuing.</figcaption>
       </figure>
     </div>
     </div>"""
@@ -459,9 +458,6 @@ IMAGE_CAPTIONS = {
         "Google Sites home page — pay calendar, FAQs, and quick links",
         "Embedded Google Forms for employee requests",
     ],
-    "scheduling-automation": [
-        "Automated form responses synced to Google Sheets for scheduling review",
-    ],
     "sterling-website": [
         "The old site had an Employment nav link but no application form or submission inbox. The new Squarespace site is mobile-friendly with clear service pages and a consultation path.",
         "Employment Opportunities — online application with resume upload; submissions reviewable in Squarespace",
@@ -474,7 +470,7 @@ def esc(s: str) -> str:
 
 
 def projects_by_category(category: str) -> list:
-    items = [p for p in CONTENT["projects"] if p["category"] == category]
+    items = [p for p in CONTENT["projects"] if p["category"] == category and not p.get("hidden")]
 
     def sort_key(project: dict) -> tuple:
         year = int(project.get("year", 0))
@@ -684,10 +680,13 @@ def prose_block(paragraphs: list[str], css_class: str = "project-text") -> str:
     return f'<div class="{css_class}">' + "".join(f"<p>{esc(t)}</p>" for t in paragraphs) + "</div>"
 
 
-def build_demo_step_html(d: dict) -> str:
+def build_demo_step_html(d: dict, *, defer: bool = False) -> str:
     step_text = prose_block(d.get("paragraphs") or [], "project-demo-step__text")
     extra_demo_class = f" {esc(d['demo_class'])}" if d.get("demo_class") else ""
-    note_html = f'<p class="demo-note">{esc(d["note"])}</p>' if d.get("note") else ""
+    note_class = "demo-note demo-note--prose" if d.get("note_prose") else "demo-note"
+    note_html = f'<p class="{note_class}">{esc(d["note"])}</p>' if d.get("note") else ""
+    src = esc(d["path"])
+    frame_attr = f'data-src="../{src}"' if defer else f'src="../{src}"'
     return f"""
   <article class="project-demo-step">
     {step_text}
@@ -695,13 +694,15 @@ def build_demo_step_html(d: dict) -> str:
       <h2 class="demo-heading">{esc(d["heading"])}</h2>
       {note_html}
       <div class="demo-frame-wrap">
-        <iframe src="../{esc(d["path"])}" title="{esc(d["heading"])}" loading="{"lazy" if d.get("lazy", True) else "eager"}"></iframe>
+        <iframe {frame_attr} title="{esc(d["heading"])}" loading="{"lazy" if d.get("lazy", True) else "eager"}"></iframe>
       </div>
     </section>
   </article>"""
 
 
-def build_project(p: dict) -> str:
+def build_project(p: dict, *, defer_iframes: bool = False, content_only: bool = False) -> str:
+    if p["slug"] == "sterling-edge" and not content_only:
+        return build_edge_case_study()
     slug = p["slug"]
     text = p.get("text") or PROJECT_TEXT.get(slug, [])
     captions = IMAGE_CAPTIONS.get(slug, [])
@@ -792,7 +793,7 @@ def build_project(p: dict) -> str:
                 "heading": "Try the demo",
                 "note": "Interactive preview.",
             }]
-        demo_flow_html = "".join(build_demo_step_html(d) for d in demos)
+        demo_flow_html = "".join(build_demo_step_html(d, defer=defer_iframes) for d in demos)
 
     gallery_extra_html = ""
     gallery_extra = PROJECT_GALLERY_EXTRA.get(slug)
@@ -802,7 +803,11 @@ def build_project(p: dict) -> str:
     related_html = ""
     if slug in RELATED_LINKS:
         href, label = RELATED_LINKS[slug]
-        related_html = f'<p class="project-related">Related: <a href="{href}">{esc(label)}</a></p>'
+        if content_only and href.endswith(".html"):
+            target = href[: -len(".html")]
+            if target in EDGE_VERSION_SLUGS:
+                href = f"#{target}"
+        related_html = f'<p class="project-related">Related: <a href="{esc(href)}">{esc(label)}</a></p>'
 
     live_html = ""
     if p.get("liveUrl"):
@@ -831,8 +836,15 @@ def build_project(p: dict) -> str:
   <section class="{gallery_cls}">{images_html}{gallery_extra_html}
   </section>"""
 
+    version_heading = ""
+    if content_only:
+        version_heading = f"""
+  <h2 class="version-panel__title">{esc(p['title'])}</h2>
+  <p class="version-panel__year">{esc(p['year'])}</p>"""
+        header_html = ""
+
     if demo_flow_html:
-        body = f"""{header_html}
+        body = f"""{version_heading}{header_html}
   {intro_html}
   <div class="project-demo-flow">{demo_flow_html}
   </div>
@@ -840,11 +852,13 @@ def build_project(p: dict) -> str:
   {related_html}
   {live_html}{gallery_block}"""
     else:
-        body = f"""{header_html}
+        body = f"""{version_heading}{header_html}
   {text_html}
   {related_html}
   {live_html}{gallery_block}"""
-    main_class = "main--with-demo main--project-flow" if slug in PROJECT_DEMOS else ""
+    if content_only:
+        return body
+    main_class = "main--with-demo main--project-flow" if slug in PROJECT_DEMOS or slug == "sterling-edge" else ""
     return layout(
         p["title"],
         p["category"],
@@ -870,7 +884,7 @@ def build_about() -> str:
     resume_path = CONTENT.get("resume", "")
     resume_btn = ""
     if resume_path:
-        resume_btn = f'<a class="resume-btn" href="{esc(resume_path)}" download>Download Resume (PDF)</a>'
+        resume_btn = f'<a class="resume-btn" href="{esc(resume_path)}" download="Giavanna-Martini-Resume.pdf">Download Resume (PDF)</a>'
 
     education_html = ""
     edu = CONTENT["about"].get("education")
@@ -1002,7 +1016,7 @@ def build_contact() -> str:
             f"</a></li>"
         )
     if resume:
-        contact_items.append(f'<li><a href="{esc(resume)}" download>Download Resume (PDF)</a></li>')
+        contact_items.append(f'<li><a href="{esc(resume)}" download="Giavanna-Martini-Resume.pdf">Download Resume (PDF)</a></li>')
 
     if formspree_id:
         next_url = f"{site_url}/contact.html?sent=1" if site_url else "contact.html?sent=1"
@@ -1044,6 +1058,77 @@ def build_contact() -> str:
     return layout("Contact", "contact", body)
 
 
+def version_switcher_html(active: str) -> str:
+    buttons = []
+    labeled_originals = False
+    for item in EDGE_VERSIONS:
+        if item.get("group") == "Originals" and not labeled_originals:
+            buttons.append('<span class="version-switcher__label">Originals</span>')
+            labeled_originals = True
+        pressed = "true" if item["slug"] == active else "false"
+        active_cls = " is-active" if item["slug"] == active else ""
+        buttons.append(
+            f'<button type="button" class="version-switcher__btn{active_cls}" '
+            f'data-version-target="{esc(item["slug"])}" aria-pressed="{pressed}">'
+            f'{esc(item["label"])}</button>'
+        )
+    return (
+        '<nav class="version-switcher" aria-label="Sterling Edge versions">'
+        + "".join(buttons)
+        + "</nav>"
+    )
+
+
+def build_edge_case_study() -> str:
+    by_slug = {project["slug"]: project for project in CONTENT["projects"]}
+    panels = []
+    for index, item in enumerate(EDGE_VERSIONS):
+        inner = build_project(by_slug[item["slug"]], defer_iframes=index != 0, content_only=True)
+        active = " is-active" if index == 0 else ""
+        panels.append(
+            f'<section class="version-panel{active}" id="{esc(item["slug"])}" '
+            f'data-version-panel="{esc(item["slug"])}">{inner}\n  </section>'
+        )
+    edge = by_slug["sterling-edge"]
+    intro = prose_block(PROJECT_TEXT.get("sterling-edge", []), "project-intro")
+    body = f"""
+  <section class="project-header">
+    <a href="../systems.html" class="back-link">← Back</a>
+    <h1>{esc(edge['title'])}</h1>
+    <span class="year">{esc(edge['year'])}</span>
+  </section>
+  {intro}
+  {version_switcher_html(EDGE_VERSIONS[0]["slug"])}
+  <div class="version-panels">
+    {"".join(panels)}
+  </div>"""
+    return layout(
+        edge["title"],
+        "systems",
+        body,
+        main_class="main--with-demo main--project-flow",
+        asset_prefix="../",
+        nav_prefix="../",
+    )
+
+
+def build_version_redirect(p: dict) -> str:
+    target = f"sterling-edge.html#{p['slug']}"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url={target}">
+  <link rel="canonical" href="{target}">
+  <title>{esc(p['title'])} — Gia Martini</title>
+  <script>location.replace("{target}");</script>
+</head>
+<body>
+  <p><a href="{target}">Sterling Edge — {esc(p['title'])}</a></p>
+</body>
+</html>"""
+
+
 def main():
     work_dir = ROOT / "work"
     work_dir.mkdir(exist_ok=True)
@@ -1054,9 +1139,21 @@ def main():
     (ROOT / "design.html").write_text(build_gallery_page("Graphic Design", "design", "design"), encoding="utf-8")
     (ROOT / "systems.html").write_text(build_gallery_page("Digital Systems", "systems", "systems"), encoding="utf-8")
 
+    expected = set()
     for p in CONTENT["projects"]:
-        (work_dir / f"{p['slug']}.html").write_text(build_project(p), encoding="utf-8")
-        print(f"  {p['slug']}.html")
+        filename = f"{p['slug']}.html"
+        expected.add(filename)
+        if p["slug"] in EDGE_VERSION_SLUGS:
+            page = build_version_redirect(p)
+        else:
+            page = build_project(p)
+        (work_dir / filename).write_text(page, encoding="utf-8")
+        print(f"  {filename}")
+
+    for stale in work_dir.glob("*.html"):
+        if stale.name not in expected:
+            stale.unlink()
+            print(f"  removed {stale.name}")
 
     print("Site built!")
 

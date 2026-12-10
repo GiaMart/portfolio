@@ -6,9 +6,9 @@
   <title>Operations Portal · Sterling Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="ops.css?v=12">
+  <link rel="stylesheet" href="ops.css?v=18">
 </head>
 <body>
   <div class="demo-banner">Portfolio demo — sample operations data only. Status changes apply for this session only. <a href="../employee-portal-2/index.html" class="demo-banner-link">View employee portal demo ↗</a></div>
@@ -39,8 +39,6 @@
                 <li><button type="button" class="dropdown-item" data-view="guards">Guards</button></li>
                 <li><button type="button" class="dropdown-item" data-view="sora">SORA</button></li>
                 <li><button type="button" class="dropdown-item" data-view="uniforms">Uniforms</button></li>
-                <li><button type="button" class="dropdown-item" data-view="assignments">Assignments</button></li>
-                <li><button type="button" class="dropdown-item" data-view="shifts">Shifts</button></li>
                 <li><button type="button" class="dropdown-item" data-view="sick-time">Sick Time</button></li>
               </ul>
             </li>
@@ -48,9 +46,7 @@
               <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Billing</button>
               <ul class="dropdown-menu dropdown-menu-dark">
                 <li><button type="button" class="dropdown-item" data-view="invoices">Invoices</button></li>
-                <li><button type="button" class="dropdown-item" data-view="invoices-open">Oldest open</button></li>
                 <li><button type="button" class="dropdown-item" data-view="deposits">Deposits</button></li>
-                <li><button type="button" class="dropdown-item" data-view="deposits-payments">All payments</button></li>
               </ul>
             </li>
             <li class="nav-item"><button type="button" class="nav-link" data-view="list">Portal</button></li>
@@ -82,7 +78,7 @@
               </ul>
             </li>
             <li class="nav-item dropdown ops-nav-dropdown">
-              <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+              <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Admin</button>
               <ul class="dropdown-menu dropdown-menu-dark">
                 <li><button type="button" class="dropdown-item" data-view="accounts">Accounts</button></li>
                 <li><button type="button" class="dropdown-item" data-view="backups">Backups</button></li>
@@ -114,7 +110,7 @@
           <button type="button" class="card stat-card dashboard-stat-card p-3 h-100 w-100 text-start border-0" data-view="guards">
             <div class="stat-label">Active Guards</div>
             <div class="stat-value">186</div>
-            <div class="dashboard-stat-hint">172 active assignments</div>
+            <div class="dashboard-stat-hint">Active roster</div>
           </button>
         </div>
         <div class="col-6 col-lg-3">
@@ -151,7 +147,6 @@
                 </div>
                 <div class="pay-month-grid" id="ops-pay-month-grid"></div>
                 <div class="pay-calendar-legend mt-3">
-                  <span><i class="legend-swatch in-period"></i> Pay period</span>
                   <span><i class="legend-swatch period-start"></i> Period start (Sat)</span>
                   <span><i class="legend-swatch period-end"></i> Period end (Fri)</span>
                   <span><i class="legend-swatch payday"></i> Pay day (Fri)</span>
@@ -253,7 +248,7 @@
                 <h2 class="h6 mb-0">Billing Snapshot</h2>
                 <p class="small mb-0 dashboard-card-subtitle">12 open · $48,620 owed</p>
               </div>
-              <button type="button" class="small dashboard-header-link btn btn-link p-0" data-view="invoices-open">Oldest open</button>
+              <button type="button" class="small dashboard-header-link btn btn-link p-0" data-view="invoices-open">Oldest</button>
             </div>
             <ul class="list-group list-group-flush dashboard-widget-list">
               <li class="list-group-item dashboard-widget-item"><div class="d-flex justify-content-between"><div><div class="fw-semibold">Home Depot East Hanover</div><div class="small text-muted">4 open invoices</div></div><div class="small fw-semibold text-danger">$14,280</div></div></li>
@@ -268,7 +263,6 @@
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
           <h1 class="h3 mb-0">Clients</h1>
-          <p class="text-muted small mb-0">Companies and contract relationships</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm demo-disabled">Add client</button>
       </div>
@@ -297,7 +291,6 @@
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
           <h1 class="h3 mb-0">Sites</h1>
-          <p class="text-muted small mb-0">Client locations, assignments, and site contacts</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm demo-disabled">Add site</button>
       </div>
@@ -365,9 +358,17 @@
     </div>
 
     <div id="view-invoices" class="view">
-      <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Invoices</h1>
-        <p class="text-muted small mb-0">Outstanding balances by client</p>
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h3 mb-0">Invoices</h1>
+          <p class="text-muted small mb-0">Outstanding balances by client</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-primary btn-sm" data-view="invoices-open">Oldest</button>
+          <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Generate invoice</button>
+          <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Add multiple</button>
+          <button type="button" class="btn btn-primary btn-sm demo-disabled">Add invoice</button>
+        </div>
       </div>
       <div class="row g-3 mb-3">
         <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body py-3"><div class="text-muted small">Clients owing</div><div class="fs-4 fw-semibold">8</div></div></div></div>
@@ -377,29 +378,35 @@
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Client</th><th class="text-end">Open</th><th class="text-end">Balance owed</th><th class="text-end">Total billed</th></tr></thead>
+          <thead><tr><th class="ps-3">Client</th><th>Open invoices</th><th>Balance owed</th><th>All invoices</th><th>Total billed</th><th></th></tr></thead>
           <tbody>
-            <tr><td class="ps-3 fw-semibold">Home Depot East Hanover</td><td class="text-end"><span class="badge text-bg-danger">4</span></td><td class="text-end fw-semibold text-danger">$14,280</td><td class="text-end">$82,400</td></tr>
-            <tr><td class="ps-3 fw-semibold">Kean University</td><td class="text-end"><span class="badge text-bg-danger">3</span></td><td class="text-end fw-semibold text-danger">$9,450</td><td class="text-end">$61,200</td></tr>
-            <tr><td class="ps-3 fw-semibold">ShopRite Verona</td><td class="text-end"><span class="badge text-bg-danger">3</span></td><td class="text-end fw-semibold text-danger">$6,120</td><td class="text-end">$38,960</td></tr>
-            <tr><td class="ps-3 fw-semibold">Citizens Bank Newark</td><td class="text-end"><span class="badge text-bg-warning">2</span></td><td class="text-end fw-semibold text-danger">$4,890</td><td class="text-end">$44,100</td></tr>
+            <tr><td class="ps-3 fw-semibold">Home Depot East Hanover</td><td><span class="badge text-bg-danger">4</span></td><td class="fw-semibold text-danger">$14,280</td><td>18</td><td>$82,400</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">View invoices</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">Kean University</td><td><span class="badge text-bg-danger">3</span></td><td class="fw-semibold text-danger">$9,450</td><td>14</td><td>$61,200</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">View invoices</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">ShopRite Verona</td><td><span class="badge text-bg-danger">3</span></td><td class="fw-semibold text-danger">$6,120</td><td>11</td><td>$38,960</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">View invoices</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">Citizens Bank Newark</td><td><span class="badge text-bg-warning">2</span></td><td class="fw-semibold text-danger">$4,890</td><td>9</td><td>$44,100</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">View invoices</button></td></tr>
           </tbody>
         </table>
       </div></div>
     </div>
 
     <div id="view-deposits" class="view">
-      <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Deposits</h1>
-        <p class="text-muted small mb-0">Client payments applied to open invoices</p>
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h3 mb-0">Deposits</h1>
+          <p class="text-muted small mb-0">Daily deposits and check / ACH applications</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-primary btn-sm" data-view="deposits-payments">All Payments</button>
+          <button type="button" class="btn btn-primary btn-sm demo-disabled">New deposit</button>
+        </div>
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Date</th><th>Client</th><th>Method</th><th class="text-end">Amount</th><th>Applied to</th><th>Status</th></tr></thead>
+          <thead><tr><th class="ps-3">Deposit ID</th><th>Date</th><th>Payments</th><th>Total</th><th>Applied</th><th>Unapplied</th><th></th></tr></thead>
           <tbody>
-            <tr><td class="ps-3">Jul 29, 2026</td><td>ShopRite Verona</td><td>ACH</td><td class="text-end fw-semibold">$6,120.00</td><td>INV-2026-0412</td><td><span class="badge text-bg-success">Applied</span></td></tr>
-            <tr><td>Jul 26, 2026</td><td>Kean University</td><td>Check</td><td class="text-end fw-semibold">$4,500.00</td><td>Partial — 2 invoices</td><td><span class="badge text-bg-success">Applied</span></td></tr>
-            <tr><td>Jul 22, 2026</td><td>Citizens Bank Newark</td><td>Wire</td><td class="text-end fw-semibold">$8,200.00</td><td>INV-2026-0398</td><td><span class="badge text-bg-warning">Unapplied</span></td></tr>
+            <tr><td class="ps-3 fw-semibold">#184</td><td>Jul 29, 2026</td><td>3</td><td>$18,820.00</td><td>$10,620.00</td><td class="text-danger fw-semibold">$8,200.00</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">Open</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">#183</td><td>Jul 26, 2026</td><td>1</td><td>$4,500.00</td><td>$4,500.00</td><td>$0.00</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">Open</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">#182</td><td>Jul 22, 2026</td><td>2</td><td>$6,120.00</td><td>$6,120.00</td><td>$0.00</td><td class="text-end pe-3"><button type="button" class="btn btn-link btn-sm p-0 demo-disabled">Open</button></td></tr>
           </tbody>
         </table>
       </div></div>
@@ -407,22 +414,28 @@
 
     <div id="view-invoices-open" class="view">
       <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Oldest Open Invoices</h1>
-        <p class="text-muted small mb-0">Aging buckets — oldest balances first</p>
+        <h1 class="h3 mb-0">Oldest</h1>
+        <p class="text-muted small mb-0">Unpaid and partial invoices, oldest first — review these when checking if something was paid but not marked.</p>
       </div>
-      <div class="row g-3 mb-3">
-        <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body py-3"><div class="text-muted small">0–30 days</div><div class="fs-4 fw-semibold">$18,420</div></div></div></div>
-        <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body py-3"><div class="text-muted small">31–60 days</div><div class="fs-4 fw-semibold text-warning">$14,900</div></div></div></div>
-        <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body py-3"><div class="text-muted small">61–90 days</div><div class="fs-4 fw-semibold text-danger">$9,800</div></div></div></div>
-        <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body py-3"><div class="text-muted small">90+ days</div><div class="fs-4 fw-semibold text-danger">$5,500</div></div></div></div>
-      </div>
+      <div class="card mb-3"><div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th class="ps-3">Aging</th><th class="text-end">Invoices</th><th class="text-end pe-3">Balance</th></tr></thead>
+          <tbody>
+            <tr><td class="ps-3">0 - 30 Days</td><td class="text-end">5</td><td class="text-end pe-3">$18,420</td></tr>
+            <tr><td class="ps-3">31 - 60 Days</td><td class="text-end">4</td><td class="text-end pe-3 text-warning">$14,900</td></tr>
+            <tr><td class="ps-3">61 - 90 Days</td><td class="text-end">2</td><td class="text-end pe-3 text-danger">$9,800</td></tr>
+            <tr><td class="ps-3">Over 90 Days</td><td class="text-end">1</td><td class="text-end pe-3 text-danger">$5,500</td></tr>
+            <tr class="fw-semibold"><td class="ps-3">Total</td><td class="text-end">12</td><td class="text-end pe-3 text-danger">$48,620</td></tr>
+          </tbody>
+        </table>
+      </div></div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Invoice</th><th>Client</th><th>Issued</th><th class="text-end">Days open</th><th class="text-end">Balance</th></tr></thead>
+          <thead><tr><th class="ps-3">Invoice date</th><th>Days open</th><th>Client</th><th>Invoice #</th><th>Site</th><th class="text-end">Amount</th><th class="text-end">Paid</th><th class="text-end">Balance</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td class="ps-3 fw-semibold">INV-2026-0312</td><td>Home Depot East Hanover</td><td>May 02, 2026</td><td class="text-end"><span class="badge text-bg-danger">89</span></td><td class="text-end fw-semibold text-danger">$4,280</td></tr>
-            <tr><td class="ps-3 fw-semibold">INV-2026-0344</td><td>Kean University</td><td>Jun 10, 2026</td><td class="text-end"><span class="badge text-bg-warning">49</span></td><td class="text-end fw-semibold text-danger">$3,450</td></tr>
-            <tr><td class="ps-3 fw-semibold">INV-2026-0398</td><td>Citizens Bank Newark</td><td>Jul 01, 2026</td><td class="text-end"><span class="badge text-bg-warning">28</span></td><td class="text-end fw-semibold text-danger">$4,890</td></tr>
+            <tr><td class="ps-3 text-nowrap">05/02/2026</td><td class="text-danger fw-semibold">89</td><td>Home Depot East Hanover</td><td><code>INV-2026-0312</code></td><td>Garden center</td><td class="text-end">$4,280.00</td><td class="text-end">$0.00</td><td class="text-end fw-semibold text-danger">$4,280.00</td><td><span class="badge text-bg-warning">Open</span></td></tr>
+            <tr><td class="text-nowrap">06/10/2026</td><td class="text-warning">49</td><td>Kean University</td><td><code>INV-2026-0344</code></td><td>Main campus</td><td class="text-end">$3,450.00</td><td class="text-end">$0.00</td><td class="text-end fw-semibold text-danger">$3,450.00</td><td><span class="badge text-bg-warning">Partial</span></td></tr>
+            <tr><td class="text-nowrap">07/01/2026</td><td>28</td><td>Citizens Bank Newark</td><td><code>INV-2026-0398</code></td><td>Branch</td><td class="text-end">$4,890.00</td><td class="text-end">$0.00</td><td class="text-end fw-semibold text-danger">$4,890.00</td><td><span class="badge text-bg-warning">Open</span></td></tr>
           </tbody>
         </table>
       </div></div>
@@ -431,18 +444,18 @@
     <div id="view-deposits-payments" class="view">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h1 class="h3 mb-0">All Payments</h1>
-          <p class="text-muted small mb-0">Cross-deposit payment ledger</p>
+          <h1 class="h3 mb-0">All payments</h1>
+          <p class="text-muted small mb-0">Every check / ACH across deposits, with the invoices they were applied to</p>
         </div>
         <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Export CSV</button>
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Date</th><th>Client</th><th>Method</th><th>Reference</th><th class="text-end">Amount</th><th>Status</th></tr></thead>
+          <thead><tr><th class="ps-3">Deposit</th><th>Type</th><th>Client</th><th>Check date</th><th>Check #</th><th>Amount</th><th>Applied</th><th>Remaining</th><th>Invoices</th></tr></thead>
           <tbody>
-            <tr><td class="ps-3">Jul 29, 2026</td><td>ShopRite Verona</td><td>ACH</td><td>ACH-88214</td><td class="text-end fw-semibold">$6,120.00</td><td><span class="badge text-bg-success">Applied</span></td></tr>
-            <tr><td>Jul 26, 2026</td><td>Kean University</td><td>Check</td><td>#4412</td><td class="text-end fw-semibold">$4,500.00</td><td><span class="badge text-bg-success">Applied</span></td></tr>
-            <tr><td>Jul 22, 2026</td><td>Citizens Bank Newark</td><td>Wire</td><td>WT-99201</td><td class="text-end fw-semibold">$8,200.00</td><td><span class="badge text-bg-warning">Unapplied</span></td></tr>
+            <tr><td class="ps-3">#184</td><td>ACH</td><td>ShopRite Verona</td><td>07/29/2026</td><td>ACH-88214</td><td>$6,120.00</td><td>$6,120.00</td><td>$0.00</td><td>INV-2026-0412</td></tr>
+            <tr><td>#183</td><td>Check</td><td>Kean University</td><td>07/26/2026</td><td>4412</td><td>$4,500.00</td><td>$4,500.00</td><td>$0.00</td><td>2 invoices</td></tr>
+            <tr><td>#184</td><td>Wire</td><td>Citizens Bank Newark</td><td>07/22/2026</td><td>WT-99201</td><td>$8,200.00</td><td>$0.00</td><td class="text-danger fw-semibold">$8,200.00</td><td>—</td></tr>
           </tbody>
         </table>
       </div></div>
@@ -451,10 +464,11 @@
     <div id="view-uniforms" class="view">
       <nav class="uniform-subnav d-flex flex-wrap gap-2 mb-3" aria-label="Uniform sections">
         <button type="button" class="btn btn-primary btn-sm" data-uniform-tab="dashboard">Dashboard</button>
-        <button type="button" class="btn btn-outline-primary btn-sm" data-uniform-tab="portal-requests">Portal requests (1 pending)</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-uniform-tab="portal-requests">Portal Requests (1 pending)</button>
         <button type="button" class="btn btn-outline-primary btn-sm" data-uniform-tab="inventory">Inventory</button>
         <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Restock</button>
         <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Issue uniform</button>
+        <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Return uniform</button>
         <button type="button" class="btn btn-outline-primary btn-sm" data-uniform-tab="restock-log">Restock log</button>
         <button type="button" class="btn btn-outline-primary btn-sm" data-uniform-tab="takeout-log">Takeout log</button>
         <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Lookup</button>
@@ -577,6 +591,12 @@
           <h1 class="h3 mb-0">Uniform Inventory</h1>
           <p class="text-muted small mb-0">Current stock by item and size · <a href="#" data-uniform-tab="portal-requests" class="uniform-jump-tab">1 open request</a></p>
         </div>
+        <div class="alert alert-light border small mb-3">
+          <strong>Physical</strong> = starting + restocks − takeouts + returns + adjustments.
+          <strong>Pending</strong> = open portal requests.
+          <strong>Completed</strong> = completed portal requests.
+          <strong>Current</strong> = physical − completed (what you can still issue).
+        </div>
         <div class="uniform-section-size-chart-mobile d-xl-none mb-3">
           <div class="uniform-size-charts uniform-size-charts--compact">
             <div class="uniform-size-chart uniform-size-chart--compact">
@@ -677,21 +697,23 @@
         <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-2">
           <div>
             <h1 class="h3 mb-1">Uniform Requests</h1>
-            <p class="text-muted mb-0">1 pending · 4 shown</p>
+            <p class="text-muted mb-0">1 pending</p>
           </div>
           <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Export CSV</button>
         </div>
-        <div class="special-uniform-legend mb-3" role="note">
-          <span class="badge badge-special-uniform">Special Uniform Site</span>
-          <span class="special-uniform-legend-text">Purple rows mean this site uses <strong>specially ordered uniforms</strong>. Double-check the guard's <strong>schedule</strong> to confirm what items they should receive.</span>
-        </div>
-        <div class="sweater-issued-legend mb-3" role="note">
-          <span class="badge badge-sweater-issued">Sweater or Jacket Already Issued</span>
-          <span class="sweater-issued-legend-text">Red rows mean this guard already received a sweater or jacket. Usually only <strong>1 of each</strong> is given.</span>
+        <div class="portal-color-key mb-3" role="note">
+          <span class="portal-color-key-item">
+            <span class="portal-color-swatch portal-color-swatch--special" aria-hidden="true"></span>
+            Special order
+          </span>
+          <span class="portal-color-key-item">
+            <span class="portal-color-swatch portal-color-swatch--issued" aria-hidden="true"></span>
+            Previously Issued Item
+          </span>
         </div>
         <div class="card mb-3 d-none d-md-block">
           <div class="card-header-brand">
-            <h2 class="h6 mb-0">Pending items vs on-hand inventory</h2>
+            <h2 class="h6 mb-0">Pending items vs available inventory</h2>
           </div>
           <div class="card-body">
             <div class="d-flex flex-wrap gap-2">
@@ -720,7 +742,7 @@
                     <tr class="table-row-special-uniform">
                       <td class="text-nowrap">09-15-2026 11:44</td>
                       <td><div>Maria Santos</div></td>
-                      <td><span class="site-hint"><strong>ShopRite Verona</strong> <span class="badge badge-special-uniform">Special</span></span></td>
+                      <td><span class="site-hint"><strong>ShopRite Verona</strong></span></td>
                       <td><div>New Hire</div><div class="mt-1"><span class="badge badge-sora-unarmed">Unarmed</span></div></td>
                       <td class="small">
                         <div class="uniform-request-items"><span class="uniform-item-chip">SS L</span><span class="uniform-item-chip">Pants L</span></div>
@@ -731,7 +753,7 @@
                     </tr>
                     <tr class="table-row-sweater-issued">
                       <td class="text-nowrap">09-12-2026 3:18 PM</td>
-                      <td><div>James Rivera</div><span class="badge badge-sweater-issued mt-1">Sweater already issued</span></td>
+                      <td><div>James Rivera</div><span class="badge badge-sweater-issued mt-1">Sweater</span></td>
                       <td>Citizens Bank Newark</td>
                       <td><div>Weather Change</div><div class="mt-1"><span class="badge badge-sora-armed">Armed</span></div></td>
                       <td class="small">
@@ -794,7 +816,10 @@
       </div>
 
       <div id="uniform-panel-restock-log" class="uniform-panel">
-        <div class="page-header mb-3"><h1 class="h3 mb-0">Restock Log</h1></div>
+        <div class="page-header mb-3">
+          <h1 class="h3 mb-0">Uniform Restocks</h1>
+          <p class="text-muted small mb-0">Stock added to inventory</p>
+        </div>
         <div class="card"><div class="table-responsive">
           <table class="table table-hover mb-0 align-middle">
             <thead><tr><th class="ps-3">Date</th><th>Item</th><th>Size</th><th>Qty added</th><th>By</th></tr></thead>
@@ -808,7 +833,10 @@
       </div>
 
       <div id="uniform-panel-takeout-log" class="uniform-panel">
-        <div class="page-header mb-3"><h1 class="h3 mb-0">Takeout Log</h1></div>
+        <div class="page-header mb-3">
+          <h1 class="h3 mb-0">Uniform Takeouts</h1>
+          <p class="text-muted small mb-0">Manual log when someone picks up gear downstairs</p>
+        </div>
         <div class="card"><div class="table-responsive">
           <table class="table table-hover mb-0 align-middle">
             <thead><tr><th class="ps-3">Date</th><th>Recipient</th><th>Item</th><th>Size</th><th>Qty</th><th>Source</th></tr></thead>
@@ -822,12 +850,15 @@
       </div>
 
       <div id="uniform-panel-stock-room" class="uniform-panel">
-        <div class="page-header mb-3"><h1 class="h3 mb-0">Stock Room QR</h1></div>
+        <div class="page-header mb-3">
+          <h1 class="h3 mb-0">Stock room QR</h1>
+          <p class="text-muted small mb-0">Secret link for the downstairs stock room — not listed on the employee portal.</p>
+        </div>
         <div class="row g-3">
           <div class="col-lg-5">
             <div class="card h-100">
               <div class="card-body">
-                <p class="text-muted small">Secret link for the Verona stock room — not listed on the employee portal nav. Scanning opens a no-login takeout form.</p>
+                <p class="text-muted small">If you are unable to do so, please let someone in the office know what you took.</p>
                 <div class="stock-room-qr-box mb-3" aria-hidden="true">▦</div>
                 <p class="small font-monospace text-muted mb-3">…/stock-room/issue?k=••••••••&amp;item=short_sleeve&amp;size=L</p>
                 <a class="btn btn-outline-primary btn-sm" href="../employee-portal-2/index.html#stock-room" target="_blank" rel="noopener">Preview takeout form ↗</a>
@@ -849,47 +880,19 @@
         </div>
       </div>
     </div>
-    <div id="view-assignments" class="view">
-      <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Assignments</h1>
-        <p class="text-muted small mb-0">Guard-to-site placement and armed status</p>
-      </div>
-      <div class="card"><div class="table-responsive">
-        <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Guard</th><th>Site</th><th>Client</th><th>Armed</th><th>Start</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td class="ps-3 fw-semibold">Maria Santos</td><td>ShopRite Verona</td><td>ShopRite Verona</td><td>No</td><td>03/12/2024</td><td><span class="badge text-bg-success">Active</span></td></tr>
-            <tr><td class="ps-3 fw-semibold">James Rivera</td><td>Citizens Bank Newark</td><td>Citizens Bank Newark</td><td>Yes</td><td>11/04/2022</td><td><span class="badge text-bg-success">Active</span></td></tr>
-            <tr><td class="ps-3 fw-semibold">Tyler Brooks</td><td>Essex Green</td><td>Essex Green</td><td>No</td><td>08/19/2023</td><td><span class="badge text-bg-success">Active</span></td></tr>
-          </tbody>
-        </table>
-      </div></div>
-    </div>
-
-    <div id="view-shifts" class="view">
-      <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Shifts</h1>
-        <p class="text-muted small mb-0">Scheduled shift templates by site</p>
-      </div>
-      <div class="card"><div class="table-responsive">
-        <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Site</th><th>Shift</th><th>Days</th><th>Guards assigned</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td class="ps-3">Citizens Bank Newark</td><td>Overnight · 10 PM – 6 AM</td><td>Mon–Sun</td><td>2</td><td><span class="badge text-bg-success">Active</span></td></tr>
-            <tr><td class="ps-3">ShopRite Verona</td><td>Day · 8 AM – 4 PM</td><td>Mon–Sat</td><td>1</td><td><span class="badge text-bg-success">Active</span></td></tr>
-            <tr><td class="ps-3">Home Depot East Hanover</td><td>Evening · 2 PM – 10 PM</td><td>Mon–Fri</td><td>3</td><td><span class="badge text-bg-success">Active</span></td></tr>
-          </tbody>
-        </table>
-      </div></div>
-    </div>
-
     <div id="view-incidents" class="view">
-      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <h1 class="h3 mb-0">Incident Reports</h1>
-          <p class="text-muted small mb-0">Office queue — portal and supervisor submissions</p>
         </div>
-        <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Print selected</button>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm demo-disabled">New incident</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Print PDF</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Email</button>
+        </div>
+      </div>
+      <div class="alert alert-light border py-2 px-3 small mb-3">
+        Supervisors and guards fill out a short form. Saving it builds a formatted PDF the office can print or email.
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
@@ -903,9 +906,16 @@
     </div>
 
     <div id="view-writeups" class="view">
-      <div class="page-header mb-3">
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h3 mb-0">Write Ups</h1>
-        <p class="text-muted small mb-0">Disciplinary reports filed by supervisors</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm demo-disabled">New write up</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Print PDF</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Email</button>
+        </div>
+      </div>
+      <div class="alert alert-light border py-2 px-3 small mb-3">
+        Supervisors and guards fill out a short form. Saving it builds a formatted PDF the office can print or email.
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
@@ -919,9 +929,16 @@
     </div>
 
     <div id="view-log-sheets" class="view">
-      <div class="page-header mb-3">
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h3 mb-0">Log Sheets</h1>
-        <p class="text-muted small mb-0">Supervisor shift logs and patrol notes</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm demo-disabled">New log sheet</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Print PDF</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Email</button>
+        </div>
+      </div>
+      <div class="alert alert-light border py-2 px-3 small mb-3">
+        Supervisors and guards fill out a short form. Saving it builds a formatted PDF the office can print or email.
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
@@ -935,9 +952,16 @@
     </div>
 
     <div id="view-shift-changes" class="view">
-      <div class="page-header mb-3">
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h3 mb-0">Shift Changes</h1>
-        <p class="text-muted small mb-0">Coverage swaps and extra shift requests</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm demo-disabled">New shift change</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Print PDF</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Email</button>
+        </div>
+      </div>
+      <div class="alert alert-light border py-2 px-3 small mb-3">
+        Supervisors and guards fill out a short form. Saving it builds a formatted PDF the office can print or email.
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
@@ -953,8 +977,8 @@
     <div id="view-wayne-mall" class="view">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h1 class="h3 mb-0">Wayne Mall Check-In Logs</h1>
-          <p class="text-muted small mb-0">Site-specific QR check-in queue · weekday auto-email</p>
+          <h1 class="h3 mb-1">Wayne Mall</h1>
+          <p class="text-muted mb-0">0 new · 3 total</p>
         </div>
         <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Compose email</button>
       </div>
@@ -973,8 +997,8 @@
     <div id="view-castle-ridge" class="view">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h1 class="h3 mb-0">Castle Ridge Plaza Daily Logs</h1>
-          <p class="text-muted small mb-0">Site-specific daily log queue · weekday auto-email</p>
+          <h1 class="h3 mb-1">Castle Ridge Plaza</h1>
+          <p class="text-muted mb-0">0 new · 2 total</p>
         </div>
         <button type="button" class="btn btn-outline-primary btn-sm demo-disabled">Compose email</button>
       </div>
@@ -991,9 +1015,14 @@
 
     <div id="view-equipment-vehicles" class="view">
       <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Vehicles</h1>
-        <p class="text-muted small mb-0">Company fleet inventory</p>
+        <h1 class="h3 mb-1">Equipment</h1>
+        <p class="text-muted small mb-0">Company vehicles used on supervisor log sheets.</p>
       </div>
+      <ul class="nav nav-pills gap-2 mb-3">
+        <li class="nav-item"><button type="button" class="nav-link active" data-view="equipment-vehicles">Vehicles</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-view="equipment-cameras">Cameras</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-view="equipment-ports">Ports</button></li>
+      </ul>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
           <thead><tr><th class="ps-3">Unit</th><th>Make / Model</th><th>Plate</th><th>Assigned to</th><th>Status</th></tr></thead>
@@ -1007,9 +1036,14 @@
 
     <div id="view-equipment-cameras" class="view">
       <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Cameras</h1>
-        <p class="text-muted small mb-0">Reolink inventory and site camera directory</p>
+        <h1 class="h3 mb-1">Equipment</h1>
+        <p class="text-muted small mb-0">Reolink units — camera #, serial, SIM, UID, and where the unit is assigned.</p>
       </div>
+      <ul class="nav nav-pills gap-2 mb-3">
+        <li class="nav-item"><button type="button" class="nav-link" data-view="equipment-vehicles">Vehicles</button></li>
+        <li class="nav-item"><button type="button" class="nav-link active" data-view="equipment-cameras">Cameras</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-view="equipment-ports">Ports</button></li>
+      </ul>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
           <thead><tr><th class="ps-3">Model</th><th>Serial</th><th>Site</th><th>Location</th><th>Status</th></tr></thead>
@@ -1023,15 +1057,21 @@
 
     <div id="view-equipment-ports" class="view">
       <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Ports</h1>
-        <p class="text-muted small mb-0">Network and data port inventory by site</p>
+        <h1 class="h3 mb-1">Equipment</h1>
+        <p class="text-muted small mb-0">Data port numbers and where they are used in the office.</p>
       </div>
+      <ul class="nav nav-pills gap-2 mb-3">
+        <li class="nav-item"><button type="button" class="nav-link" data-view="equipment-vehicles">Vehicles</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-view="equipment-cameras">Cameras</button></li>
+        <li class="nav-item"><button type="button" class="nav-link active" data-view="equipment-ports">Ports</button></li>
+      </ul>
       <div class="card"><div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">
-          <thead><tr><th class="ps-3">Site</th><th>Port ID</th><th>Room / Area</th><th>Type</th><th>Status</th></tr></thead>
+          <thead><tr><th class="ps-3" style="width: 6rem;">Data #</th><th>Location</th><th class="text-end" style="width: 8rem;"></th></tr></thead>
           <tbody>
-            <tr><td class="ps-3">Kean University Main Campus</td><td>P-104</td><td>Security office</td><td>Ethernet</td><td><span class="badge text-bg-success">Active</span></td></tr>
-            <tr><td>Home Depot East Hanover</td><td>P-22A</td><td>Guard shack</td><td>Ethernet</td><td><span class="badge text-bg-success">Active</span></td></tr>
+            <tr><td class="ps-3 fw-semibold">12</td><td>Cameras TV monitor — Gary</td><td class="text-end pe-3"><button type="button" class="btn btn-sm btn-outline-primary demo-disabled">Edit</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">18</td><td>Front office desk</td><td class="text-end pe-3"><button type="button" class="btn btn-sm btn-outline-primary demo-disabled">Edit</button></td></tr>
+            <tr><td class="ps-3 fw-semibold">24</td><td>Server closet</td><td class="text-end pe-3"><button type="button" class="btn btn-sm btn-outline-primary demo-disabled">Edit</button></td></tr>
           </tbody>
         </table>
       </div></div>
@@ -1040,8 +1080,8 @@
     <div id="view-documents" class="view">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h1 class="h3 mb-0">Documents</h1>
-          <p class="text-muted small mb-0">Company files, BC10 forms, employee info sheets, and invoice tracking</p>
+          <h1 class="h3 mb-1">Documents</h1>
+          <p class="text-muted mb-0">Shared office files. PDF, Word, Excel, PowerPoint, image, or MP4. Docs/images up to 10 MB; MP4 up to 100 MB. Create a folder for a title, then upload multiple documents into it.</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm demo-disabled">Upload</button>
       </div>
@@ -1076,8 +1116,8 @@
     <div id="view-backups" class="view">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h1 class="h3 mb-0">Database Backups</h1>
-          <p class="text-muted small mb-0">Snapshot and restore — admin only</p>
+          <h1 class="h3 mb-1">Backups &amp; schema</h1>
+          <p class="text-muted small mb-0">Database snapshots and applied migrations</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm demo-disabled">Create snapshot</button>
       </div>
@@ -1093,24 +1133,142 @@
       </div></div>
     </div>
 
+    <div id="view-report-sample" class="view">
+      <div class="page-header mb-3">
+        <h1 class="h3 mb-1">Incident Report</h1>
+      </div>
+      <div class="report-sample-grid">
+        <div>
+          <p class="report-sample-label">Simplified Form</p>
+          <div class="card"><div class="card-body">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small mb-1">Supervisor</label>
+                <input class="form-control form-control-sm" value="Vinny R." readonly>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small mb-1">Security Officer</label>
+                <input class="form-control form-control-sm" value="Maria Santos" readonly>
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small mb-1">Site</label>
+                <input class="form-control form-control-sm" value="ShopRite Verona" readonly>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small mb-1">Shift</label>
+                <input class="form-control form-control-sm" value="Day" readonly>
+              </div>
+              <div class="col-12"><h2 class="h6 mb-0 mt-2">A. Incident Information</h2></div>
+              <div class="col-md-3">
+                <label class="form-label small mb-1">Date</label>
+                <input class="form-control form-control-sm" value="07/28/2026" readonly>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small mb-1">Time</label>
+                <input class="form-control form-control-sm" value="2:15 PM" readonly>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small mb-1">Day</label>
+                <input class="form-control form-control-sm" value="Tuesday" readonly>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small mb-1">Building</label>
+                <input class="form-control form-control-sm" value="Main store" readonly>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label small mb-1">Type of Incident</label>
+                <input class="form-control form-control-sm" value="Dispute" readonly>
+              </div>
+              <div class="col-md-7">
+                <label class="form-label small mb-1">Location</label>
+                <input class="form-control form-control-sm" value="Front entrance" readonly>
+              </div>
+              <div class="col-12"><h2 class="h6 mb-0 mt-2">B. Complainant / Victim</h2></div>
+              <div class="col-md-6">
+                <label class="form-label small mb-1">Name</label>
+                <input class="form-control form-control-sm" value="Jordan Lee" readonly>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small mb-1">Role</label>
+                <input class="form-control form-control-sm" value="Customer" readonly>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small mb-1">Injuries</label>
+                <input class="form-control form-control-sm" value="No" readonly>
+              </div>
+              <div class="col-12">
+                <label class="form-label small mb-1">Details of Incident</label>
+                <textarea class="form-control form-control-sm" rows="4" readonly>Customer argued with a cashier at the front entrance. Supervisor was notified. The customer left the store. No injuries. Police were not called.</textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-primary btn-sm demo-disabled">Save &amp; Print</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm demo-disabled">Email PDF</button>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div>
+          <p class="report-sample-label">PDF Version</p>
+          <article class="report-pdf-page" aria-label="Sample incident report PDF">
+            <header class="report-pdf-head">
+              <div class="report-pdf-title">Sterling Securities Incident Report</div>
+              <div>155 Pompton Avenue, Suite 106, Verona, NJ 07044</div>
+              <div>Tel. (973) 484-4111 · Fax (973) 484-4112</div>
+            </header>
+            <table class="report-pdf-table">
+              <tr><td>Security Officer: <strong>Maria Santos</strong></td><td>Shift: <strong>Day</strong></td></tr>
+              <tr><td colspan="2">Site: <strong>ShopRite Verona</strong></td></tr>
+            </table>
+            <h3>A. Incident Information</h3>
+            <table class="report-pdf-table">
+              <tr>
+                <td>Date: <strong>07/28/2026</strong></td>
+                <td>Time: <strong>2:15 PM</strong></td>
+                <td>Day: <strong>Tue</strong></td>
+                <td>Building: <strong>Main store</strong></td>
+              </tr>
+              <tr>
+                <td colspan="2">Type of Incident: <strong>Dispute</strong></td>
+                <td colspan="2">Location: <strong>Front entrance</strong></td>
+              </tr>
+            </table>
+            <h3>B. Complainant/Victim</h3>
+            <table class="report-pdf-table">
+              <tr>
+                <td>Name: <strong>Jordan Lee</strong></td>
+                <td>Role: <strong>Customer</strong></td>
+                <td>Injuries: ☐ YES ☑ NO</td>
+              </tr>
+            </table>
+            <p class="report-pdf-details-label">Details of Incident:</p>
+            <p class="report-pdf-details">Customer argued with a cashier at the front entrance. Supervisor was notified. The customer left the store. No injuries. Police were not called.</p>
+            <div class="report-pdf-signs">
+              <div><span>Maria Santos</span>Security Officer’s Signature</div>
+              <div><span>Vinny R.</span>Supervisor / Approved by</div>
+            </div>
+            <p class="report-pdf-notice">Supervisors report any incident to the main office. Print or email this PDF from the report.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
     <div id="view-reports" class="view">
       <div class="page-header mb-3">
-        <h1 class="h3 mb-0">Printables</h1>
-        <p class="text-muted small mb-0">Export or print filtered data — roster, SORA, incidents, write-ups, log sheets, and more</p>
+        <h1 class="h3 mb-0">Reports</h1>
+        <p class="text-muted small mb-0">Office printables — clients, sites, employees, invoices, portal, and website. Incidents, write ups, log sheets, and shift changes are under Reports in the menu, not here.</p>
       </div>
       <ul class="nav nav-pills mb-3 report-pills flex-wrap" id="report-pills">
         <li class="nav-item"><button type="button" class="nav-link demo-disabled">Client Reports</button></li>
         <li class="nav-item"><button type="button" class="nav-link demo-disabled">Site Reports</button></li>
-        <li class="nav-item"><button type="button" class="nav-link" data-report="roster">Employee Roster</button></li>
+        <li class="nav-item"><button type="button" class="nav-link active" data-report="roster">Employee Roster</button></li>
         <li class="nav-item"><button type="button" class="nav-link" data-report="idcards">ID Cards</button></li>
         <li class="nav-item"><button type="button" class="nav-link" data-report="sora">SORA</button></li>
-        <li class="nav-item"><button type="button" class="nav-link active" data-report="incidents">Incidents</button></li>
-        <li class="nav-item"><button type="button" class="nav-link" data-report="writeups">Write Ups</button></li>
-        <li class="nav-item"><button type="button" class="nav-link" data-report="logsheets">Log Sheets</button></li>
-        <li class="nav-item"><button type="button" class="nav-link" data-report="shiftchanges">Shift Changes</button></li>
-        <li class="nav-item"><button type="button" class="nav-link demo-disabled">Vehicles</button></li>
         <li class="nav-item"><button type="button" class="nav-link demo-disabled">Statement of Accounts</button></li>
         <li class="nav-item"><button type="button" class="nav-link demo-disabled">Portal</button></li>
+        <li class="nav-item"><button type="button" class="nav-link demo-disabled">Website - Businesses</button></li>
+        <li class="nav-item"><button type="button" class="nav-link demo-disabled">Website - Applications</button></li>
+        <li class="nav-item"><button type="button" class="nav-link demo-disabled">Sick Time</button></li>
+        <li class="nav-item"><button type="button" class="nav-link demo-disabled">Oldest</button></li>
       </ul>
       <div class="d-flex flex-wrap gap-2 mb-3">
         <button type="button" class="btn btn-sm btn-outline-primary demo-disabled">Export CSV</button>
@@ -1118,11 +1276,11 @@
       </div>
       <div class="card"><div class="table-responsive">
         <table class="table table-sm table-hover mb-0 align-middle">
-          <thead id="report-table-head"><tr><th class="ps-3">Date</th><th>Site</th><th>Guard</th><th>Summary</th><th>Status</th></tr></thead>
+          <thead id="report-table-head"><tr><th class="ps-3">Employee ID</th><th>Last</th><th>First</th><th>Status</th><th>Site</th><th>Armed</th><th>SORA expiry</th></tr></thead>
           <tbody id="report-table-body">
-            <tr><td class="ps-3">Jul 28, 2026</td><td>ShopRite Verona</td><td>Maria Santos</td><td>Customer altercation — supervisor notified</td><td><span class="badge text-bg-warning">Open</span></td></tr>
-            <tr><td>Jul 25, 2026</td><td>Citizens Bank Newark</td><td>James Rivera</td><td>Broken lock on rear entrance</td><td><span class="badge text-bg-success">Closed</span></td></tr>
-            <tr><td>Jul 22, 2026</td><td>Essex Green</td><td>Tyler Brooks</td><td>Medical assist — EMS called</td><td><span class="badge text-bg-success">Closed</span></td></tr>
+            <tr><td class="ps-3">1042</td><td>Santos</td><td>Maria</td><td><span class="badge text-bg-success">Active</span></td><td>ShopRite Verona</td><td>No</td><td>04/02/2027</td></tr>
+            <tr><td>1038</td><td>Rivera</td><td>James</td><td><span class="badge text-bg-success">Active</span></td><td>Citizens Bank Newark</td><td>Yes</td><td>08/15/2026</td></tr>
+            <tr><td>1031</td><td>Brooks</td><td>Tyler</td><td><span class="badge text-bg-success">Active</span></td><td>Essex Green</td><td>No</td><td>09/28/2026</td></tr>
           </tbody>
         </table>
       </div></div>
@@ -1131,12 +1289,11 @@
     <div id="view-website" class="view">
       <div class="page-header mb-4">
         <h1 class="h3 mb-0">Website</h1>
-        <p class="text-muted small mb-0 mt-1">Careers and contact submissions from sterlingsecurityguards.com</p>
       </div>
       <ul class="nav nav-pills gap-2 mb-3" id="website-kind-tabs">
         <li class="nav-item"><button type="button" class="nav-link active" data-website-kind="all">All</button></li>
-        <li class="nav-item"><button type="button" class="nav-link" data-website-kind="employment">Applications</button></li>
         <li class="nav-item"><button type="button" class="nav-link" data-website-kind="contact">Businesses</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-website-kind="employment">Applications</button></li>
       </ul>
       <div class="card mb-3">
         <div class="card-body py-3">
@@ -1220,9 +1377,9 @@
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
           <h1 class="h3 mb-0">Sick Time</h1>
-          <p class="text-muted small mb-0">Paid and unpaid sick hours by guard — linked to scheduling reports</p>
+          <p class="text-muted small mb-0">This sick period runs 03-01 to 03-15. Older dates stay under All dates.</p>
         </div>
-        <button type="button" class="btn btn-primary btn-sm demo-disabled">Log sick time</button>
+        <button type="button" class="btn btn-primary btn-sm demo-disabled">Add entry</button>
       </div>
       <div class="card mb-3">
         <div class="card-body py-3">
@@ -1327,8 +1484,7 @@
     <div id="view-accounts" class="view">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h1 class="h3 mb-0">Login Accounts</h1>
-          <p class="text-muted small mb-0">Operations sign-in accounts and access levels</p>
+          <h1 class="h3 mb-0">Accounts</h1>
         </div>
         <button type="button" class="btn btn-primary btn-sm demo-disabled">Add account</button>
       </div>
@@ -1357,8 +1513,15 @@
         </div>
         <a class="btn btn-sm btn-outline-secondary" href="../employee-portal-2/index.html" target="_blank" rel="noopener">Open guard portal ↗</a>
       </div>
-      <div class="alert alert-warning py-2 px-3 small mb-3 portal-legend">
-        <strong>Special uniform site</strong> rows are highlighted. <span class="badge badge-sweater-issued">Sweater issued</span> flags show prior uniform history.
+      <div class="portal-color-key" role="note">
+        <span class="portal-color-key-item">
+          <span class="portal-color-swatch portal-color-swatch--special" aria-hidden="true"></span>
+          Special order
+        </span>
+        <span class="portal-color-key-item">
+          <span class="portal-color-swatch portal-color-swatch--issued" aria-hidden="true"></span>
+          Previously Issued Item
+        </span>
       </div>
 
       <form id="filter-form" class="row g-2 align-items-end mb-4">
@@ -1366,12 +1529,12 @@
           <label class="form-label">Form type</label>
           <select class="form-select" name="form_type">
             <option value="">All forms</option>
-            <option value="uniform">Uniform Request</option>
-            <option value="id_card">ID Card Request</option>
+            <option value="uniform">Uniforms</option>
+            <option value="id_card">ID Card</option>
             <option value="contact_update">Updated Contact / Address</option>
             <option value="emergency_contact">Emergency Contact Update</option>
-            <option value="more_hours">Request More Hours</option>
-            <option value="sora_update">SORA License Update</option>
+            <option value="more_hours">More Hours</option>
+            <option value="sora_update">SORA Card Update</option>
             <option value="license_update">Driver's License / Carry Permit</option>
           </select>
         </div>
@@ -1379,6 +1542,7 @@
           <label class="form-label">Status</label>
           <select class="form-select" name="status">
             <option value="">All statuses</option>
+            <option value="pending">All Pending</option>
             <option value="new">New</option>
             <option value="in_progress">In Progress</option>
             <option value="completed">Completed</option>
@@ -1434,7 +1598,7 @@
         </div>
       </div>
       <div class="alert alert-warning py-2 px-3 small mb-3" id="detail-special-alert" hidden>
-        <strong>Special uniform site.</strong> Review sizing and delivery instructions before issuing.
+        <strong>Special order.</strong> This site uses specially ordered uniforms. Double-check the guard's <strong>schedule</strong> to confirm what items they should receive.
       </div>
 
       <div class="row g-4">
@@ -1499,6 +1663,6 @@
   <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="ops.js?v=12"></script>
+  <script src="ops.js?v=13"></script>
 </body>
 </html>

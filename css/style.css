@@ -643,6 +643,60 @@ body.lightbox-open {
   color: var(--muted);
 }
 
+.version-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+}
+
+.version-switcher__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-left: 0.35rem;
+}
+
+.version-switcher__btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.version-switcher__btn.is-active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.version-panel {
+  display: none;
+}
+
+.version-panel.is-active {
+  display: block;
+}
+
+.version-panel__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.version-panel__year {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
 /* Interactive system projects — same layout on every demo page */
 main.main--project-flow {
   max-width: min(1520px, 94vw);
@@ -672,9 +726,14 @@ main.main--project-flow .project-gallery {
   margin-bottom: 1.75rem;
 }
 
+main.main--project-flow .project-intro {
+  margin-bottom: 0;
+}
+
 main.main--project-flow .project-intro p,
 main.main--project-flow .project-outro p,
 main.main--project-flow .project-demo-step__text p {
+  margin-top: 0;
   margin-bottom: 0.85rem;
   color: var(--muted);
   line-height: 1.75;
@@ -686,7 +745,7 @@ main.main--project-flow .project-demo-step__text p {
   display: flex;
   flex-direction: column;
   gap: 3.25rem;
-  margin: 2.25rem 0 2.5rem;
+  margin: 0 0 2.5rem;
 }
 
 .project-demo-step {
@@ -710,6 +769,12 @@ main.main--project-flow .project-demo-step__text p {
   font-size: 0.875rem;
   color: var(--muted);
   margin-bottom: 0.85rem;
+}
+
+main.main--project-flow .demo-note--prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: none;
 }
 
 .demo-frame-wrap {

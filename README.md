@@ -10,7 +10,7 @@ I'm a Digital Transformation & Systems Coordinator — I design clean visuals an
 
 ## Featured work
 
-- **Digital Systems** — Operations portal, employee portal, uniform inventory, scheduling automation, and more
+- **Digital Systems** — Sterling Edge (operations portal, employee portal, and uniform inventory, including earlier versions), the Sterling website, and more
 - **Graphic Design** — Branding, print, and visual design projects
 
 Visit the live site to explore projects and get in touch.

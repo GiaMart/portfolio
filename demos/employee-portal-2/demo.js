@@ -7,13 +7,13 @@ const PAY_ANCHOR_PERIOD_END = dateOnly(2025, 6, 6);
 const PAY_ANCHOR_PAYDAY = dateOnly(2025, 6, 13);
 
 const FORM_TYPES = [
-  { key: "uniform", icon: "👔", title: "Uniform Request", description: "Request shirts, pants, and hats. Please read the instructions before submitting." },
-  { key: "id_card", icon: "🪪", title: "ID Card Request", description: "Request a new Sterling company ID card." },
-  { key: "contact_update", icon: "📬", title: "Updated Contact / Address", description: "Submit your updated home address, email, or phone number." },
-  { key: "emergency_contact", icon: "🆘", title: "Emergency Contact Update", description: "Submit or update up to three emergency contacts on file." },
-  { key: "more_hours", icon: "⏰", title: "Request More Hours", description: "Request extra hours outside of your scheduled shift." },
-  { key: "sora_update", icon: "📋", title: "SORA License Update", description: "Submit your renewed or updated SORA certification." },
-  { key: "license_update", icon: "🚗", title: "Driver's License / Carry Permit", description: "Submit your updated driver's license or carrying permit." },
+  { key: "uniform", icon: "img/portal-forms/uniform.png", title: "Uniforms", description: "Request shirts, pants, and hats. Please read the instructions before submitting." },
+  { key: "id_card", icon: "img/portal-forms/id-card.png", title: "ID Card", description: "Request a new Sterling company ID card." },
+  { key: "contact_update", icon: "img/portal-forms/contact.png", title: "Updated Contact / Address", description: "Submit your updated home address, email, or phone number." },
+  { key: "emergency_contact", icon: "img/portal-forms/emergency.png", title: "Emergency Contact Update", description: "Submit or update up to three emergency contacts on file." },
+  { key: "more_hours", icon: "img/portal-forms/hours.png", title: "More Hours", description: "Request extra hours outside of your scheduled shift." },
+  { key: "sora_update", icon: "img/portal-forms/sora.png", title: "SORA Card Update", description: "Submit your renewed or updated SORA certification." },
+  { key: "license_update", icon: "img/portal-forms/license.png", title: "Driver's License / Carry Permit", description: "Submit your updated driver's license or carrying permit." },
 ];
 
 let activeGenericForm = null;
@@ -189,7 +189,7 @@ function quickLink(title, subtitle, opts = {}) {
   return `
     <${tag} class="${classes}"${attrs}>
       <span class="portal-quick-link-icon" aria-hidden="true">
-        <img src="${DIAMOND}" alt="" class="portal-quick-link-diamond">
+        <img src="${opts.icon || DIAMOND}" alt="">
       </span>
       <span class="portal-quick-link-text">
         <strong>${title}</strong>
@@ -202,13 +202,13 @@ function renderQuickLinks() {
   const el = document.getElementById("quick-links");
   if (!el) return;
   el.innerHTML = [
-    quickLink("Incident Report", "File a report now", { clickable: true, go: "incident-report", featured: true }),
-    quickLink("Supervisor Hotline", "(555) 010-0200 · demo only"),
-    quickLink("Verona Office", "Mon–Fri 9 AM – 4 PM"),
-    quickLink("ADP Pay Stubs", "workforcenow.adp.com"),
-    quickLink("Request Forms", "Submit a Request", { clickable: true, go: "forms" }),
-    quickLink("Portal Help", "Email Tech Desk (demo)"),
-    quickLink("FAQs", "Payroll &amp; Office Info", { clickable: true, go: "faq" }),
+    quickLink("Incident Report", "File a report now", { clickable: true, go: "incident-report", featured: true, icon: "img/portal-home/incident.png" }),
+    quickLink("Supervisor Hotline", "(555) 010-0200 · demo", { icon: "img/portal-home/phone.png" }),
+    quickLink("Verona Office", "Mon–Fri 9 AM – 4 PM", { icon: "img/portal-home/office.png" }),
+    quickLink("ADP Pay Stubs", "workforcenow.adp.com", { icon: "img/portal-home/payroll.png", href: "https://workforcenow.adp.com", external: true }),
+    quickLink("Request Forms", "Submit a Request", { clickable: true, go: "forms", icon: "img/portal-home/forms.png" }),
+    quickLink("Portal Help", "Email or text · demo<span class=\"portal-quick-link-hours\">Mon–Fri 9 AM – 4 PM</span>", { icon: "img/portal-home/help.png" }),
+    quickLink("FAQs", "Payroll &amp; Office Info", { clickable: true, go: "faq", icon: "img/portal-home/faq.png" }),
   ].join("");
 }
 
@@ -322,7 +322,13 @@ function renderUniformForm() {
   }
   ["short-sleeve", "long-sleeve", "pants", "jacket", "sweater"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.innerHTML = sizeOptions();
+    if (!el) return;
+    if (id === "sweater") {
+      const sizes = UNIFORM_SIZES.filter((s) => s !== "XS");
+      el.innerHTML = [`<option value="">— Not requested —</option>`, ...sizes.map((s) => `<option value="${s}">${s}</option>`)].join("");
+      return;
+    }
+    el.innerHTML = sizeOptions();
   });
 }
 
@@ -354,13 +360,11 @@ function renderFormCards() {
   if (!grid) return;
   grid.innerHTML = FORM_TYPES.map(
     (f) => `
-    <div class="col-md-6 col-lg-4">
-      <div class="card portal-card h-100 form-card-active" data-form-key="${f.key}" role="button" tabindex="0">
-        <div class="card-body">
-          <div class="card-icon mb-2">${f.icon}</div>
-          <h2 class="h5">${f.title}</h2>
-          <p class="text-muted small mb-0">${f.description}</p>
-        </div>
+    <div class="card portal-card form-card-active" data-form-key="${f.key}" role="button" tabindex="0">
+      <div class="card-body">
+        <div class="card-icon mb-2"><span class="form-icon"><img src="${f.icon}" alt=""></span></div>
+        <h2 class="h5 mb-1">${f.title}</h2>
+        <p class="text-muted small mb-0">${f.description}</p>
       </div>
     </div>`
   ).join("");
@@ -392,10 +396,8 @@ function openForm(key) {
 }
 
 const THANK_YOU_MESSAGES = {
-  uniform: "Your uniform request has been received. If approved, items may ship to your site or be ready for pickup at the Verona office.",
-  id_card: "Your ID card request has been received. HR will verify your SORA number before printing.",
-  more_hours: "Your availability has been received. If additional hours open up, the office will reach out.",
-  default: "Your request has been received. In production, submissions feed into the Sterling admin dashboard for review.",
+  uniform: "We have received your request. We will package this soon and have a Supervisor bring it to you as soon as they can.",
+  default: "Thank you! Your information has been received.",
 };
 
 function showThankYou(firstName, formKey) {

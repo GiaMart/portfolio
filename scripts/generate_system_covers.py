@@ -99,14 +99,6 @@ def cover_uniform() -> Image.Image:
     return crop_square(img, left=0, top=0, side=min(img.width, img.height))
 
 
-def cover_scheduling() -> Image.Image:
-    src = IMAGES / "scheduling-automation" / "scheduling-automation-0.png"
-    img = Image.open(src)
-    side = min(img.width, img.height)
-    left = max(0, min(620, img.width - side))
-    return crop_square(img, left=left, top=0, side=side)
-
-
 def cover_employee_portal() -> Image.Image:
     gif_path = IMAGES / "employee-portal" / "employee-portal-0.gif"
     with Image.open(gif_path) as gif:
@@ -155,7 +147,6 @@ def main() -> None:
         "sterling-website-2": cover_sterling_website_2,
         "sterling-website": cover_sterling_website,
         "uniform-inventory-tracking": cover_uniform,
-        "scheduling-automation": cover_scheduling,
         "employee-portal": cover_employee_portal,
     }
 

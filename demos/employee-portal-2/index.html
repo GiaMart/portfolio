@@ -6,14 +6,14 @@
   <title>Employee Portal Demo · Sterling Securities</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="portal.css?v=5">
-  <link rel="stylesheet" href="demo.css?v=7">
+  <link rel="stylesheet" href="tokens.css?v=4">
+  <link rel="stylesheet" href="portal.css?v=8">
+  <link rel="stylesheet" href="demo.css?v=8">
 </head>
 <body class="portal-body">
-  <div class="demo-banner">Portfolio demo — submissions are simulated. Phone numbers are masked for privacy. <a href="../operations-portal/index.html" class="demo-banner-link">View the operations portal demo ↗</a></div>
+  <div class="demo-banner">Portfolio demo — submissions are simulated. Phone numbers are masked for privacy. <a href="../../work/sterling-edge.html#employee-portal-2" class="demo-banner-link">Back to portfolio</a> <a href="../operations-portal/index.html" class="demo-banner-link">View the operations portal demo ↗</a></div>
 
   <header class="portal-header">
     <nav class="navbar navbar-expand-lg navbar-dark">
@@ -52,8 +52,8 @@
         <div class="col-lg-7 d-flex">
           <div class="card portal-card portal-card-fill w-100">
             <div class="card-body d-flex flex-column">
-              <h2 class="h5 mb-3">Pay Schedule Calendar</h2>
-              <p class="text-muted small mb-3">Tap arrows to browse months. Matches the Sterling pay schedule calendar.</p>
+              <h2 class="h5 mb-2">Pay Schedule Calendar</h2>
+              <p class="text-muted small mb-2">Tap arrows to browse months.</p>
               <div class="pay-month-calendar d-flex flex-column flex-lg-grow-1">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                   <h3 class="h5 mb-0" id="pay-month-title"></h3>
@@ -65,7 +65,6 @@
                 </div>
                 <div class="pay-month-grid flex-lg-grow-1" id="pay-month-grid"></div>
                 <div class="pay-calendar-legend mt-3">
-                  <span><i class="legend-swatch in-period"></i> Pay period</span>
                   <span><i class="legend-swatch period-start"></i> Period start (Sat)</span>
                   <span><i class="legend-swatch period-end"></i> Period end (Fri)</span>
                   <span><i class="legend-swatch payday"></i> Pay day (Fri)</span>
@@ -106,12 +105,6 @@
 
       <section class="card portal-card">
         <div class="card-body">
-          <h2 class="h5 mb-3">Office Location</h2>
-          <p class="text-muted mb-3">
-            Pick up uniforms and paper checks at the main office, Monday–Friday, 9:00 AM – 4:00 PM.
-            Saturday &amp; Sunday: Closed.
-            Have questions? See our <button type="button" class="text-link-btn" data-go="faq">FAQs</button>.
-          </p>
           <div class="office-block">
             <div class="office-layout">
               <div class="office-info">
@@ -147,14 +140,8 @@
 
     <!-- FORMS -->
     <div id="view-forms" class="view">
-      <section class="portal-hero">
-        <h1>Request Forms</h1>
-        <p class="lead text-muted mb-0">Choose a form below to submit your request.</p>
-      </section>
-      <p class="demo-disclaimer">
-        <strong>Demo note:</strong> All form types are interactive. Submissions are simulated and feed into the operations portal demo for review.
-      </p>
-      <div class="row g-3" id="form-cards"></div>
+      <h1 class="mb-4">Request Forms</h1>
+      <div class="portal-form-grid" id="form-cards"></div>
     </div>
 
     <!-- INCIDENT REPORT -->
@@ -164,8 +151,9 @@
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="home">← Home</button></p>
             <h1 class="h3 mb-1">Incident Report</h1>
-            <p class="text-muted mb-4">Complete this form after any incident on your post. Date is required. Your supervisor will review it in the office queue.</p>
+            <p class="form-accuracy-disclaimer mb-3">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
             <form id="incident-form-el" class="row g-3 g-lg-4 supervisor-report-form">
+              <div class="col-12"><p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p></div>
               <div class="col-md-6">
                 <label class="form-label" for="incident-officer">Your Name *</label>
                 <input class="form-control" id="incident-officer" name="security_officer" required>
@@ -328,23 +316,25 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">👔 Uniform Request</h1>
-            <p class="text-muted mb-3">Request shirts, pants, and hats. Please read the instructions before submitting.</p>
-            <p class="form-accuracy-disclaimer mb-4">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/uniform.png" alt=""></span><span>Uniforms</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
 
             <div class="uniform-instructions mb-4">
               <h2 class="h6 mb-3">Before You Submit</h2>
               <ul class="mb-3">
                 <li>Uniforms are issued in <strong>limited quantities</strong>. If our records show you have already received 2–3 sets, additional requests may not be fulfilled.</li>
-                <li><strong>Incorrect sizes or damaged items</strong> must be returned before a replacement is issued.</li>
-                <li>Please <strong>do not submit multiple requests</strong>. If more than one is sent, only the first will be processed.</li>
+                <li><strong>Incorrect sizes or damaged items</strong> must be returned before a replacement is issued. Give the item to your supervisor to bring back to the office.</li>
+                <li>Please <strong>do not submit multiple requests</strong>. If you just requested something, give us a few days so it can be packed and for the supervisor to pick it up. If you request again right after submitting one, that will not be fulfilled.</li>
                 <li>If an item is missing from your order, you have reached the maximum allowed or it is out of stock. If the item is unavailable, we will send it out when it is restocked.</li>
-                <li><strong>Sweaters:</strong> We only give out <strong>1 sweater</strong>, and only at certain sites. If you have a special reason you need one, write it in the notes and we will review it. Make sure you pick the correct site so the sweater option can appear.</li>
+                <li><strong>Sweaters &amp; Jackets:</strong> We only give out <strong>1 sweater</strong> and <strong>1 jacket</strong>. A second request will not be fulfilled. If you need a different size, choose <strong>Wrong Size</strong> as the reason and give the item you have to your supervisor to return to the office <strong>before</strong> a new one is issued. If you have a special reason, write it in the notes and we will review it.</li>
+                <li><strong>Sweaters</strong> are only given out at certain sites — pick the correct site so the sweater option can appear. If you do not see the option to request a sweater, then it is not available at your site. If you have a special reason, you can write it in the notes and we will review it, but it is not guaranteed that you will be given a sweater. If you write it in the notes, please make sure to include the size.</li>
+                <li>Sweaters do not come in XS; the smallest size is <strong>Small</strong>.</li>
               </ul>
               <p class="mb-0">Thank you for your patience and understanding!</p>
             </div>
 
             <form id="uniform-form-el" class="vstack gap-4">
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
               <div>
                 <h2 class="form-section-title">Your Info</h2>
                 <div class="row g-3">
@@ -363,7 +353,7 @@
                       <option value="Essex Green">Essex Green</option>
                       <option value="Newark Academy" data-sweater-site>Newark Academy</option>
                     </select>
-                    <div class="form-text">Demo sites: <strong>Essex Green</strong> is a regular post; <strong>Newark Academy</strong> is sweater-eligible — pick it to see the sweater size field appear.</div>
+                    <div class="form-text">Start typing to search. Supervisors and certain sites (e.g., Newark Academy, Payne Tech Interior) require custom uniforms and will receive deliveries directly at site. Demo: Essex Green is a regular post; Newark Academy shows the sweater field.</div>
                   </div>
                 </div>
               </div>
@@ -386,7 +376,7 @@
 
               <div>
                 <h2 class="form-section-title">Uniform Items</h2>
-                <p class="form-text mb-3">Select at least one item to submit. You do not need to request every item.</p>
+                <p class="form-helper-note mb-3">Select at least one item to submit. You do not need to request every item.</p>
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label class="form-label" for="short-sleeve">Short Sleeve Shirt</label>
@@ -407,13 +397,14 @@
                   <div class="col-md-6" id="sweater-field" hidden>
                     <label class="form-label" for="sweater">Sweater</label>
                     <select class="form-select" id="sweater" name="sweater_size"></select>
+                    <div class="form-text">Sweaters do not come in XS; the smallest size is Small.</div>
                   </div>
                   <div class="col-md-6">
                     <label class="form-label" for="hat">Hat</label>
                     <select class="form-select" id="hat" name="hat">
-                      <option value="">— Not requested —</option>
+                      <option value="">No hat</option>
                       <option value="baseball_cap">Baseball cap</option>
-                      <option value="skully">Skully (winter)</option>
+                      <option value="skully">Winter skully</option>
                     </select>
                   </div>
                   <div class="col-12">
@@ -436,31 +427,39 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">🪪 ID Card Request</h1>
-            <p class="text-muted mb-3">Request a new Sterling company ID card.</p>
-            <p class="form-accuracy-disclaimer mb-4">Please double-check your entries before submitting. Inaccurate info may delay processing.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/id-card.png" alt=""></span><span>ID Card</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
             <div class="uniform-instructions mb-4">
               <h2 class="h6 mb-3">Before You Submit</h2>
-              <p class="mb-3">Make sure your <strong>name</strong> and <strong>SORA #</strong> are correct. Select <strong>Armed</strong> only if you are actively working as an armed guard.</p>
-              <p class="mb-0">Upload your carry permit on the <button type="button" class="text-link-btn" data-go="forms">Driver's License / Carry Permit form</button> when applicable.</p>
+              <p class="mb-3">Complete this form if you need a new company ID card. Make sure your <strong>name</strong> and <strong>SORA #</strong> are correct before submitting.</p>
+              <p class="mb-3">If you currently hold a <strong>temporary SORA</strong>, kindly hold off on requesting an ID card until your permanent certification is obtained.</p>
+              <p class="mb-3"><strong>Only if you were hired and working as an armed guard</strong>, then please put <strong>Armed</strong>.</p>
+              <p class="mb-0">Also, please make sure to upload your carrying permit on our <button type="button" class="text-link-btn" data-go="license-form">Driver's License / Carry Permit form</button>. This will ensure that you receive the proper company ID card.</p>
             </div>
             <form id="id-card-form-el" class="vstack gap-4">
-              <div class="row g-3">
-                <div class="col-md-6"><label class="form-label">First Name *</label><input class="form-control" name="first_name" required></div>
-                <div class="col-md-6"><label class="form-label">Last Name *</label><input class="form-control" name="last_name" required></div>
-                <div class="col-md-6">
-                  <label class="form-label">Armed / Unarmed / Supervisor *</label>
-                  <select class="form-select" name="card_role" required>
-                    <option value="">Select…</option>
-                    <option>Armed</option>
-                    <option>Unarmed</option>
-                    <option>Supervisor</option>
-                  </select>
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
+              <div>
+                <h2 class="form-section-title">Your Info</h2>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label">First Name *</label><input class="form-control" name="first_name" required></div>
+                  <div class="col-md-6"><label class="form-label">Last Name *</label><input class="form-control" name="last_name" required></div>
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label">SORA Card Number *</label>
-                  <input class="form-control text-uppercase" name="sora_number" required placeholder="922621E">
-                </div>
+              </div>
+              <div>
+                <h2 class="form-section-title">ID Card Type</h2>
+                <label class="form-label">Armed / Unarmed / Supervisor *</label>
+                <select class="form-select" name="card_role" required>
+                  <option value="">Select…</option>
+                  <option>Armed</option>
+                  <option>Unarmed</option>
+                  <option>Supervisor</option>
+                </select>
+                <div class="form-text">Select <strong>Armed</strong> only if you are <strong>actively working as an armed guard with us</strong>. If you have an <strong>Armed SORA card</strong> but are working as <strong>unarmed</strong> — do <strong>not</strong> put Armed.</div>
+              </div>
+              <div>
+                <h2 class="form-section-title">SORA Card Number</h2>
+                <label class="form-label">SORA Card Number *</label>
+                <input class="form-control text-uppercase" name="sora_number" required placeholder="922621E">
               </div>
               <button type="submit" class="btn btn-primary btn-lg">Submit Request</button>
             </form>
@@ -475,16 +474,26 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">📬 Updated Contact / Address</h1>
-            <p class="text-muted mb-3">Submit your updated home address, email, or phone number.</p>
-            <p class="form-accuracy-disclaimer mb-4">Please double-check your entries before submitting. Inaccurate info may delay processing.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/contact.png" alt=""></span><span>Updated Contact / Address</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
+            <div class="uniform-instructions mb-4">
+              <h2 class="h6 mb-3">Before You Submit</h2>
+              <ul class="mb-0">
+                <li>Use this form to submit your <strong>updated</strong> <strong>home address</strong>, <strong>email</strong>, or <strong>phone number</strong>. Your personnel file will be updated.</li>
+                <li>If you are a recent new hire, you do not need to submit this. We already have your info from when you filled out your application. This is for <strong>UPDATED</strong> information only.</li>
+              </ul>
+            </div>
             <form id="contact-form-el" class="vstack gap-4">
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
+              <div>
+                <h2 class="form-section-title">Your Info</h2>
               <div class="row g-3">
                 <div class="col-md-6"><label class="form-label">First Name *</label><input class="form-control" name="first_name" required></div>
                 <div class="col-md-6"><label class="form-label">Last Name *</label><input class="form-control" name="last_name" required></div>
                 <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" name="address" rows="3" placeholder="Street, city, state, ZIP"></textarea></div>
                 <div class="col-md-6"><label class="form-label">Phone Number</label><input class="form-control" name="phone" type="tel"></div>
                 <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" type="email"></div>
+                </div>
               </div>
               <button type="submit" class="btn btn-primary btn-lg">Submit Update</button>
             </form>
@@ -499,20 +508,49 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">⏰ Request More Hours</h1>
-            <p class="text-muted mb-3">Request extra hours outside of your scheduled shift.</p>
-            <p class="form-accuracy-disclaimer mb-4">Please double-check your entries before submitting. Inaccurate info may delay processing.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/hours.png" alt=""></span><span>More Hours</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
+            <div class="uniform-instructions mb-4">
+              <h2 class="h6 mb-3">Before You Submit</h2>
+              <p class="mb-2">Submit this form if you are requesting to work <strong>extra hours outside of your scheduled shift</strong>. All requests are reviewed for approval based on <strong>availability and need</strong>.</p>
+              <p class="mb-0">You do <strong>not</strong> have to resubmit. If we can schedule you for more hours, we will reach out to you.</p>
+            </div>
             <form id="more-hours-form-el" class="vstack gap-4">
-              <div class="row g-3">
-                <div class="col-md-6"><label class="form-label">First Name *</label><input class="form-control" name="first_name" required></div>
-                <div class="col-md-6"><label class="form-label">Last Name *</label><input class="form-control" name="last_name" required></div>
-                <div class="col-md-6"><label class="form-label">Phone *</label><input class="form-control" name="phone" type="tel" required></div>
-                <div class="col-md-6"><label class="form-label">Town of Residence *</label><input class="form-control" name="town_of_residence" required></div>
-                <div class="col-md-6"><label class="form-label">Current Hours per Week *</label><input class="form-control" name="current_hours_per_week" type="number" min="0" max="168" step="0.5" required></div>
-                <div class="col-md-6"><label class="form-label">Current Assigned Site</label><input class="form-control" name="site_name" placeholder="Site name"></div>
-                <div class="col-md-6"><label class="form-label">Valid Driver's License *</label><select class="form-select" name="valid_drivers_license" required><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
-                <div class="col-md-6"><label class="form-label">Primary Transportation *</label><select class="form-select" name="transportation" required><option value="">Select…</option><option>Own vehicle</option><option>Public transit</option><option>Rideshare</option></select></div>
-                <div class="col-12"><label class="form-label">Availability notes *</label><textarea class="form-control" name="availability_notes" rows="4" required placeholder="Which days/times you can work extra hours"></textarea></div>
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
+              <div>
+                <h2 class="form-section-title">Your Info</h2>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label">First Name *</label><input class="form-control" name="first_name" required></div>
+                  <div class="col-md-6"><label class="form-label">Last Name *</label><input class="form-control" name="last_name" required></div>
+                  <div class="col-md-6"><label class="form-label">Phone *</label><input class="form-control" name="phone" type="tel" required></div>
+                  <div class="col-md-6"><label class="form-label">Town of Residence *</label><input class="form-control" name="town_of_residence" required></div>
+                  <div class="col-md-6"><label class="form-label">Current Amount of Hours per Week *</label><input class="form-control" name="current_hours_per_week" type="number" min="0" max="168" step="0.5" required></div>
+                  <div class="col-md-6"><label class="form-label">Current Assigned Site</label><input class="form-control" name="site_name" placeholder="Site name"></div>
+                </div>
+              </div>
+              <div>
+                <h2 class="form-section-title">License &amp; Transportation</h2>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label">Valid Driver's License *</label><select class="form-select" name="valid_drivers_license" required><option value="">Select…</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                  <div class="col-md-6"><label class="form-label">Primary Means of Transportation *</label><select class="form-select" name="transportation" required><option value="">Select…</option><option value="public_transportation">Public Transportation</option><option value="car">Car</option><option value="other">Other</option></select></div>
+                </div>
+              </div>
+              <div>
+                <h2 class="form-section-title">Availability *</h2>
+                <p class="form-helper-note mb-3">Check the days you can work extra hours. Add times if you have them; leave times blank if you are open for the <strong>entire day</strong>.</p>
+                <div class="vstack gap-2 mb-3">
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="monday"> Monday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_monday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_monday" style="width:8rem"></label>
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="tuesday"> Tuesday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_tuesday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_tuesday" style="width:8rem"></label>
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="wednesday"> Wednesday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_wednesday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_wednesday" style="width:8rem"></label>
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="thursday"> Thursday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_thursday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_thursday" style="width:8rem"></label>
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="friday"> Friday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_friday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_friday" style="width:8rem"></label>
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="saturday"> Saturday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_saturday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_saturday" style="width:8rem"></label>
+                  <label class="d-flex flex-wrap align-items-center gap-2"><input type="checkbox" name="availability_day" value="sunday"> Sunday <span class="text-muted small">From</span> <input class="form-control form-control-sm" type="time" name="availability_from_sunday" style="width:8rem"> <span class="text-muted small">To</span> <input class="form-control form-control-sm" type="time" name="availability_to_sunday" style="width:8rem"></label>
+                </div>
+                <label class="form-label" for="preferred-towns">Preferred locations</label>
+                <input class="form-control mb-3" id="preferred-towns" name="preferred_towns" placeholder="Towns you would rather work, if you have a preference">
+                <label class="form-label" for="availability-notes">Anything else?</label>
+                <textarea class="form-control" id="availability-notes" name="availability_notes" rows="2" placeholder="Optional"></textarea>
               </div>
               <button type="submit" class="btn btn-primary btn-lg">Submit Request</button>
             </form>
@@ -527,14 +565,18 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">📋 SORA License Update</h1>
-            <p class="text-muted mb-4">Submit your renewed or updated SORA certification.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/sora.png" alt=""></span><span>SORA Card Update</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
             <div class="uniform-instructions mb-4">
               <h2 class="h6 mb-3">Before You Submit</h2>
-              <p class="mb-3">Use this form for an <strong>updated SORA license</strong> — a renewal or a new card. We already have your previous SORA on file.</p>
-              <p class="mb-0"><strong>There is no need to resubmit</strong> after you send this once.</p>
+              <ul class="mb-0">
+                <li><strong>This form is for updated SORA info only.</strong> We already have your previous SORA on file. Submit this form only if you received a <strong>new card</strong> or <strong>renewed</strong> your certification.</li>
+                <li>If you are a recent new hire, you do not need to submit this. We already have your info from when you filled out your application. This is for <strong>UPDATED</strong> information only.</li>
+                <li>Once you have submitted the form, your information has been received. <strong>There is no need to resubmit</strong>, as multiple submissions may create duplicates in our system.</li>
+              </ul>
             </div>
             <form id="sora-form-el" class="vstack gap-4">
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label">First Name *</label>
@@ -548,8 +590,8 @@
                   <label class="form-label">Armed / Unarmed SORA Card *</label>
                   <select class="form-select" name="sora_type" required>
                     <option value="">Select…</option>
-                    <option>Armed</option>
-                    <option>Unarmed</option>
+                    <option>Armed SORA Card</option>
+                    <option>Unarmed SORA Card</option>
                   </select>
                 </div>
                 <div class="col-md-6">
@@ -567,7 +609,7 @@
                 <div class="col-12">
                   <label class="form-label">Upload SORA Card *</label>
                   <input class="form-control" type="file" name="sora_card_file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,image/*" required>
-                  <div class="form-text">JPG, PNG, PDF, or Word. Demo only — file is not stored.</div>
+                  <div class="form-text">You can attach a file. JPG, JPEG, PNG, GIF, WEBP, PDF, DOC, and DOCX. Demo only — the file is not stored.</div>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary btn-lg">Submit Update</button>
@@ -583,13 +625,19 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">🚗 Driver's License / Carry Permit</h1>
-            <p class="text-muted mb-4">Submit your updated driver's license or carrying permit.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/license.png" alt=""></span><span>Driver's License / Carry Permit</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
             <div class="uniform-instructions mb-4">
               <h2 class="h6 mb-3">Before You Submit</h2>
-              <p class="mb-0">Upload a <strong>clear, non-expired</strong> license or permit. Submit only when you have a new document.</p>
+              <ul class="mb-0">
+                <li>Use this form to submit your <strong>updated driver's license or carrying permit</strong>. Make sure the document is <strong>clear and not expired</strong>. This helps us keep your records current and compliant.</li>
+                <li><strong>Please only submit when you have a new license/permit.</strong></li>
+                <li>If you are a recent new hire, you do not need to submit this. We already have your info from when you filled out your application. This is for <strong>UPDATED</strong> information only.</li>
+                <li>Once you have submitted the form, your information has been received. <strong>There is no need to resubmit</strong>, as multiple submissions may create duplicates in our system.</li>
+              </ul>
             </div>
             <form id="license-form-el" class="vstack gap-4">
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label">First Name *</label>
@@ -603,8 +651,8 @@
                   <label class="form-label">Type of License *</label>
                   <select class="form-select" name="license_type" required>
                     <option value="">Select…</option>
-                    <option>Driver's license</option>
-                    <option>Carry permit</option>
+                    <option>Driver's License</option>
+                    <option>Carrying Permit</option>
                   </select>
                 </div>
                 <div class="col-md-6">
@@ -622,7 +670,7 @@
                 <div class="col-12">
                   <label class="form-label">Upload License / Permit *</label>
                   <input class="form-control" type="file" name="license_file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,image/*" required>
-                  <div class="form-text">Demo only — file is not stored.</div>
+                  <div class="form-text">You can attach a file. JPG, JPEG, PNG, GIF, WEBP, PDF, DOC, and DOCX. Demo only — the file is not stored.</div>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary btn-lg">Submit Update</button>
@@ -638,13 +686,18 @@
         <div class="card portal-card">
           <div class="card-body p-4">
             <p class="text-muted mb-1"><button type="button" class="text-link-btn" data-go="forms">← All forms</button></p>
-            <h1 class="h3 mb-1">🆘 Emergency Contact Update</h1>
-            <p class="text-muted mb-4">Submit or update up to three emergency contacts on file.</p>
+            <h1 class="h3 mb-1 d-flex align-items-center gap-2"><span class="form-icon"><img src="img/portal-forms/emergency.png" alt=""></span><span>Emergency Contact Update</span></h1>
+            <p class="form-accuracy-disclaimer mb-2">Please double check to make sure spelling &amp; information is as accurate as possible.</p>
             <div class="uniform-instructions mb-4">
               <h2 class="h6 mb-3">Before You Submit</h2>
-              <p class="mb-0">Provide at least <strong>one complete contact</strong>. You do not need to fill in all three slots.</p>
+              <ul class="mb-0">
+                <li>Use this form to submit or update the <strong>emergency contacts</strong> on your personnel file. You may list up to <strong>three</strong> emergency contacts.</li>
+                <li>It is <strong>not required</strong> to fill in every contact — provide at least one complete contact.</li>
+                <li>If you are a recent new hire, you do not need to submit this. We already have your info from when you filled out your application. This is for <strong>UPDATED</strong> information only.</li>
+              </ul>
             </div>
             <form id="emergency-form-el" class="vstack gap-4">
+              <p class="text-muted required-legend mb-0"><span class="text-danger">*</span> is required</p>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label">First Name *</label>
@@ -659,7 +712,7 @@
                 <h2 class="form-section-title">Emergency Contact 1</h2>
                 <div class="row g-3">
                   <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="contact_1_name"></div>
-                  <div class="col-md-6"><label class="form-label">Relationship</label><input class="form-control" name="contact_1_relationship" placeholder="Spouse, parent, sibling…"></div>
+                  <div class="col-md-6"><label class="form-label">Relationship</label><input class="form-control" name="contact_1_relationship" placeholder="Spouse, parent, sibling, etc."></div>
                   <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="contact_1_phone" type="tel"></div>
                   <div class="col-md-6"><label class="form-label">Type of Phone</label><select class="form-select" name="contact_1_phone_type"><option value="">Select…</option><option>Mobile</option><option>Home</option><option>Work</option></select></div>
                 </div>
@@ -768,35 +821,64 @@
       </section>
       <section class="card portal-card faq-section">
         <div class="card-body">
-          <div class="faq-item">
-            <h3>💵 When Do We Get Paid?</h3>
-            <p>You get paid <strong>every other week</strong> (biweekly). Each paycheck covers a <strong>2-week period</strong> of work, paid <strong>the following Friday</strong>.</p>
-            <p>We send payroll at the start of the week, and most people get direct deposit on Friday. Some banks send the money early depending on your bank.</p>
-            <p class="mb-0">If you don't use direct deposit, you can <strong>pick up your paper check at the Verona office on Friday</strong>. 📅 See the pay calendar on the <button type="button" class="text-link-btn" data-go="home">Home page</button> for period start, end, and payday dates.</p>
-          </div>
-          <div class="faq-item">
-            <h3>📄 Where Can I Find My Pay Stubs?</h3>
-            <p>Pay stubs are available through the <strong>ADP mobile app</strong> or <strong>workforcenow.adp.com</strong>. You should have received an email invitation when you were hired.</p>
-            <p class="mb-0">Once your account is set up, you can log in anytime to view, download, or print current and past pay statements.</p>
-          </div>
-          <div class="faq-item">
-            <h3>💳 Payroll Issues &amp; Direct Deposit Changes</h3>
-            <p>Direct deposit changes must be made <strong>in person at the Verona office</strong> (Mon–Fri, 9 AM – 4 PM). This cannot be done through the portal.</p>
-            <p class="mb-0">For payroll questions, contact the office during business hours. During payroll weeks, details may not be available until <strong>Friday</strong> after pay is processed.</p>
-          </div>
-          <div class="faq-item">
-            <h3>📞 What Is the Supervisor Hotline?</h3>
-            <p class="mb-0">The Supervisor Hotline connects you with a Sterling supervisor when you need help on short notice. <span class="demo-masked">Demo: (555) 010-0200</span></p>
-          </div>
-          <div class="faq-item">
-            <h3>🛟 Need Help With the Portal?</h3>
-            <p class="mb-0">Email the tech desk with your name and a short description of the issue. Screenshots are helpful if you can attach them.</p>
-          </div>
-          <div class="faq-item mb-0">
-            <h3>🏢 Where Can I Pick Up My Uniform or Paycheck?</h3>
-            <p>Uniforms and paper checks can be picked up at the main office during weekday hours. After submitting a uniform request, a supervisor may drop items at your site, but that is <strong>not guaranteed</strong>.</p>
-            <p class="mb-0">Paper paychecks are ready on <strong>Fridays</strong>.</p>
-          </div>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/pay_schedule.png" alt=""> When Do We Get Paid?</span></summary>
+            <div class="faq-body">
+              <p>You get paid <strong>every other week</strong> (this is called <strong>biweekly</strong>).</p>
+              <p>Each paycheck is for a <strong>2-week period</strong> of work. For example, if you work from the 1st to the 14th, you'll get paid for that time <strong>the following week</strong>.</p>
+              <p>We send payroll at the <strong>start of the week</strong>, and most people get their <strong>direct deposit on Friday</strong>.</p>
+              <p class="mb-2"><img class="faq-icon" src="img/portal-faq/early_deposit.png" alt=""> <strong>Note:</strong> Some banks send the money early. You might get paid before Friday, depending on your bank.</p>
+              <p class="mb-2">If you don't use direct deposit, you can <strong>pick up your paper check at the Verona office on Friday</strong>.</p>
+              <p class="mb-0"><img class="faq-icon" src="img/portal-faq/pay_calendar.png" alt=""> Look at the pay calendar on the <button type="button" class="text-link-btn" data-go="home">Home page</button> to see exactly when <strong>each pay period starts, ends, and when you get paid</strong>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/pay_stubs.png" alt=""> Where Can I Find My Pay Stubs?</span></summary>
+            <div class="faq-body">
+              <p>Your <strong>pay stubs</strong> are available through the <strong>ADP mobile app</strong> or <strong>website</strong>.</p>
+              <p><img class="faq-icon" src="img/portal-faq/account_invitation.png" alt=""> You should have received an <strong>email invitation</strong> to set up your <strong>ADP account</strong> when you were first hired. This account gives you access to <strong>view and download all your pay stubs</strong>.</p>
+              <p class="mb-2"><img class="faq-icon" src="img/portal-faq/adp_access.png" alt=""> Once your account is set up, you can:</p>
+              <ul class="mb-0">
+                <li>Log in anytime using the ADP app or <a href="https://workforcenow.adp.com" target="_blank" rel="noopener">workforcenow.adp.com</a></li>
+                <li>View current and past pay statements</li>
+                <li>Download or print your stubs as needed</li>
+              </ul>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/adp_registration.png" alt=""> I Never Signed Up for ADP — Why Can't I See My Stubs?</span></summary>
+            <div class="faq-body">
+              <p>If ADP says you are <strong>unregistered</strong>, or you never finished setup, you will not see pay stubs yet. When you were hired you should have received an <strong>email invitation to sign up</strong> — that link is only active for <strong>15 days</strong>.</p>
+              <p>If you already used ADP with a <strong>previous employer</strong>, you <strong>cannot</strong> use that same login for Sterling. Follow the invitation and <strong>sign up again</strong>. That only adds a <strong>separate Sterling sign-on</strong> — it does not replace your other company's login.</p>
+              <p class="mb-0">Need a new signup link? Email or text portal help, or call the office and tell us which <strong>email</strong> you want to use. We can send another invitation. <span class="demo-masked">Demo numbers are masked.</span></p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/direct_deposit.png" alt=""> Payroll Issues &amp; Direct Deposit Changes</span></summary>
+            <div class="faq-body">
+              <p>To change your <strong>direct deposit</strong> or other payroll banking information, you must <strong>come to the Verona office</strong> (Monday–Friday, 9:00 AM – 4:00 PM) and fill out the required form in person. This cannot be done through the employee portal.</p>
+              <p class="mb-0">During <strong>payroll weeks</strong>, we will not have payroll details until <strong>payday (Friday)</strong>. If you have <strong>payroll questions or issues</strong> (missing hours, wrong pay, etc.), please call the office on <strong>Friday</strong> after pay is processed.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/supervisor_hotline.png" alt=""> What Is the Supervisor Hotline?</span></summary>
+            <div class="faq-body">
+              <p class="mb-0">The <strong>Supervisor Hotline</strong> connects you with a Sterling supervisor when you need help on short notice. <span class="demo-masked">Demo: (555) 010-0200</span></p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/portal_help.png" alt=""> Need Help With the Portal?</span></summary>
+            <div class="faq-body">
+              <p class="mb-0">If a form is not working, you cannot find what you need, or something on this site looks wrong, email or text portal help. Include your <strong>name</strong> and a short description of the issue. <strong>Screenshots</strong> are helpful if you can attach them. The <strong>tech desk</strong> only answers during <strong>business hours</strong> (Monday–Friday, 9:00 AM – 4:00 PM).</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-title"><img class="faq-icon" src="img/portal-faq/uniform_pickup.png" alt=""> Where Can I Pick Up My Uniform or Paycheck?</span></summary>
+            <div class="faq-body">
+              <p>Uniforms and paper checks can be picked up at the <strong>main office</strong> during <strong>Monday–Friday, 9:00 AM – 4:00 PM</strong>. After submitting a <strong>uniform request</strong>, a <strong>supervisor</strong> will try to drop items at your site, but that is <strong>not guaranteed</strong>. If you need them sooner, please plan to head to the office.</p>
+              <p class="mb-0"><img class="faq-icon" src="img/portal-faq/friday_payday.png" alt=""> If you're <strong>picking up a paycheck</strong>, they're <strong>ready on Fridays</strong>.</p>
+            </div>
+          </details>
         </div>
       </section>
     </div>
@@ -808,7 +890,7 @@
           <div class="card-body p-4 text-center">
             <div class="thank-you-icon">✅</div>
             <h1 class="h3 mb-2">Thank You<span id="thank-name"></span>!</h1>
-            <p class="text-muted mb-4" id="thank-message">Your request has been received. In production, submissions feed into the Sterling admin dashboard for review.</p>
+            <p class="mb-4" id="thank-message">Thank you! Your information has been received.</p>
             <div class="d-flex gap-2 justify-content-center flex-wrap">
               <button type="button" class="btn btn-primary" id="thank-another">Submit another form</button>
               <button type="button" class="btn btn-outline-secondary" id="thank-home">Back to home</button>
@@ -828,6 +910,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="demo.js?v=12"></script>
+  <script src="demo.js?v=13"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 .portal-nav .nav-link {
   color: rgba(255, 255, 255, 0.82);
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.5rem 1rem !important;
   border: none;
   background: transparent;
@@ -115,20 +115,70 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.85rem;
-  height: 2.85rem;
+  width: 3.15rem;
+  height: 3.15rem;
   margin-top: 0.05rem;
-  border-radius: 0.8rem;
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.08) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
-.portal-quick-link-diamond {
-  width: 1.45rem;
-  height: auto;
-  display: block;
+.portal-quick-link-icon img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  display: block;
+}
+
+.portal-quick-link--featured .portal-quick-link-icon {
+  width: 3.35rem;
+  height: 3.35rem;
+  padding: 0.2rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, #e0f2fe 0%, #d7eefe 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.portal-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .portal-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .portal-form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.portal-form-grid .portal-card {
+  height: 100%;
+  margin: 0;
+}
+
+.form-icon {
+  display: inline-flex;
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+h1 .form-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.form-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .portal-quick-link-text {
@@ -151,6 +201,13 @@
   font-size: 0.78rem;
   color: #64748b;
   line-height: 1.35;
+}
+
+.portal-quick-link-hours {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 500;
+  color: #64748b;
 }
 
 .portal-card {
@@ -329,26 +386,80 @@
 }
 
 .faq-item {
-  border-left: 4px solid var(--sterling-cyan);
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  margin-bottom: 2.5rem;
+  padding: 0.35rem 0;
+  margin-bottom: 0.85rem;
   font-size: 1.0625rem;
   line-height: 1.7;
+  color: var(--sterling-text);
+  border-left: 0;
 }
 
 .faq-item:last-child { margin-bottom: 0; }
 
-.faq-item h3 {
+.faq-item summary {
   font-family: var(--font-sans);
   font-size: 1.2rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  line-height: 1.4;
   color: var(--sterling-navy);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+  margin-top: -0.2rem;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(-135deg);
+  margin-top: 0.2rem;
+}
+
+.faq-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.faq-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.faq-body .faq-icon {
+  width: 3.35rem;
+  height: 3.35rem;
+  vertical-align: -1rem;
+  margin-right: 0.15rem;
+}
+
+.faq-item .faq-body {
+  margin-top: 1rem;
+  border-left: 4px solid var(--sterling-cyan);
+  padding-left: 1.25rem;
 }
 
 .faq-item p { margin-bottom: 1rem; }
 .faq-item p:last-child { margin-bottom: 0; }
 .faq-item ul { margin: 0 0 1rem; padding-left: 1.35rem; }
+.faq-item li { margin-bottom: 0.5rem; }
+.faq-item li:last-child { margin-bottom: 0; }
 
 .office-block {
   background: #f8fafc;
@@ -591,5 +702,6 @@
 @media (max-width: 767.98px) {
   .portal-hero { padding: 1.25rem; }
   .faq-section .card-body { padding: 1.5rem 1.25rem 1.75rem; }
-  .faq-item { font-size: 1rem; margin-bottom: 2rem; padding-left: 1rem; }
+  .faq-item { font-size: 1rem; margin-bottom: 0.65rem; }
+  .faq-item summary { font-size: 1.05rem; }
 }

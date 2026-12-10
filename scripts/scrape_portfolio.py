@@ -19,7 +19,6 @@ PAGES = [
     {"slug": "misc", "title": "Misc.", "category": "design", "year": "2022"},
     {"slug": "uniform-inventory-tracking", "title": "Uniform Inventory Tracking", "category": "systems", "year": "2025"},
     {"slug": "employee-portal", "title": "Employee Portal", "category": "systems", "year": "2025"},
-    {"slug": "scheduling-automation", "title": "Scheduling Automation", "category": "systems", "year": "2025"},
 ]
 
 THUMBNAILS = {
@@ -32,7 +31,6 @@ THUMBNAILS = {
     "misc": "https://cdn.myportfolio.com/49061339-b9d9-4688-8a59-78f830b9f5a2/d770741b-e8dc-4650-b95f-bcde00e7a08a_car_1x1.jpg?h=0a211cc43bb1d35c6922b87382f88d72",
     "uniform-inventory-tracking": "https://cdn.myportfolio.com/49061339-b9d9-4688-8a59-78f830b9f5a2/8415b2d3-55cc-4cfe-b1da-7be3b3c34651_rwc_0x0x1024x1024.png?h=af28c770ec4b79bc71518d1d9f1299ba",
     "employee-portal": "https://cdn.myportfolio.com/49061339-b9d9-4688-8a59-78f830b9f5a2/308301a5-3172-4402-b3ad-7ca9b0c131cf_rwc_0x0x1024x1024.png?h=538c0f78cc0063f7499c3be109a93576",
-    "scheduling-automation": "https://cdn.myportfolio.com/49061339-b9d9-4688-8a59-78f830b9f5a2/11daa52f-57e5-46a9-930d-ed0e173ec6f8_rwc_0x0x1024x1024.png?h=5527b46681ca8b9732e6c34cd5e20557",
 }
 
 PROFILE_PHOTO = "https://cdn.myportfolio.com/49061339-b9d9-4688-8a59-78f830b9f5a2/bf7efdd0-ba47-401d-929e-eff20f36815a_rwc_108x108x807x807x4096.png?h=863206bf0781cc2b31c9e34debfd3d12"

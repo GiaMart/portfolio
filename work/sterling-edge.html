@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Sterling Edge — Gia Martini</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261210c">
+</head>
+<body>
+  <header class="site-header">
+    <a href="../index.html" class="logo">
+      <img src="../images/gm-logo.png" alt="Gia Martini" class="logo-img">
+      <span>Gia Martini</span>
+    </a>
+    <nav class="site-nav"><a href="../index.html">Welcome</a>
+<a href="../about.html">About</a>
+<a href="../systems.html" class="active">Digital Systems</a>
+<a href="../design.html">Graphic Design</a>
+<a href="../contact.html">Contact</a></nav>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  </header>
+  <main class="main--with-demo main--project-flow">
+  <section class="project-header">
+    <a href="../systems.html" class="back-link">← Back</a>
+    <h1>Sterling Edge</h1>
+    <span class="year">2026</span>
+  </section>
+  <div class="project-intro"><p>Sterling Edge is the live platform at Sterling Securities — office operations, the guard portal, and uniform inventory in one system.</p><p>The versions below start with the current portals and step back to the original Google Sheets and Google Sites tools.</p></div>
+  <nav class="version-switcher" aria-label="Sterling Edge versions"><button type="button" class="version-switcher__btn is-active" data-version-target="operations-portal" aria-pressed="true">Operations Portal</button><button type="button" class="version-switcher__btn" data-version-target="uniform-inventory-tracking-2" aria-pressed="false">Uniform Inventory 2.0</button><button type="button" class="version-switcher__btn" data-version-target="employee-portal-2" aria-pressed="false">Employee Portal 2.0</button><span class="version-switcher__label">Originals</span><button type="button" class="version-switcher__btn" data-version-target="uniform-inventory-tracking" aria-pressed="false">Uniform Inventory</button><button type="button" class="version-switcher__btn" data-version-target="employee-portal" aria-pressed="false">Employee Portal</button></nav>
+  <div class="version-panels">
+    <section class="version-panel is-active" id="operations-portal" data-version-panel="operations-portal">
+  <h2 class="version-panel__title">Operations Portal</h2>
+  <p class="version-panel__year">2026</p>
+  <div class="project-intro"><p>Skills: Cursor · ChatGPT · Prompt Engineering · Flask · SQLite · Render</p><p>The problem: Sterling ran on spreadsheets and disconnected tools — and supervisors still filled out incident reports, disciplinary write-ups, and log sheets on pen and paper. Guards, client sites, billing, SORA certifications, uniforms, and employee requests had no single source of truth.</p><p>My approach: I mapped the ops workflow with leadership, then built the admin app iteratively in Cursor with AI — database schema, Flask routes, Bootstrap UI, role-based permissions, and production deployment on Render with separate employee and admin domains.</p><p>Access control: Role-based sign-in accounts — IT full admin, HR for portal submissions, Finance for invoices and billing, supervisors for field reports, and view-only access where needed.</p><p>Deployment: Live on Render with Gunicorn and persistent storage. Email notifications fire when employees submit portal requests or incident reports.</p><p>How I used AI: Cursor helped me scaffold routes, debug SQL, refine templates, and iterate quickly. I owned the requirements, UX, and testing — AI accelerated the build.</p></div>
+  <div class="project-demo-flow">
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>Field reporting: Supervisors and guards fill out incident reports, write-ups, log sheets, and shift changes on a short form. Saving it generates a formatted PDF the office can print or email. For sites that require daily logs, completed logs can also go automatically to the property manager.</p><p>What&#x27;s included: Operations dashboard with pay calendar, SORA watch, billing snapshot, and portal queue (armed status, special-order rows, previously issued sweater or jacket flags), client and site management, guard roster, sick time tracking, SORA compliance, uniform inventory with QR stock-room checkout, billing (invoices, Oldest, deposits, all payments), supervisor mobile reporting, Wayne Mall and Castle Ridge Plaza queues, documents and the Reports export page, equipment registry, system status dashboard, and an employee portal submission queue with completed-by tracking.</p></div>
+    <section class="project-demo">
+      <h2 class="demo-heading">Try the operations portal</h2>
+      <p class="demo-note">Sample data only — status changes apply for this session.</p>
+      <div class="demo-frame-wrap">
+        <iframe src="../demos/operations-portal/index.html?v=23" title="Try the operations portal" loading="lazy"></iframe>
+      </div>
+    </section>
+  </article>
+  <article class="project-demo-step">
+    
+    <section class="project-demo">
+      <h2 class="demo-heading">Field Reports</h2>
+      <p class="demo-note demo-note--prose">Incident Reports, Disciplinary Reports, and Log Sheets are simple forms that can be completed by a Supervisor out on the field. They utilize supervisor specific phones from Sterling to fill out forms while doing their site visits. Then in the office queue, we can review those reports which generates a nicely formatted PDF that can be printed, emailed, and downloaded. Supervisors can attach photos, videos, documents, etc. that will be attached to the report. Reports &amp; attachments will be saved in a guard and site&#x27;s profile if they are mentioned in the report.</p>
+      <div class="demo-frame-wrap">
+        <iframe src="../demos/operations-portal/index.html?v=23&amp;view=report-sample" title="Field Reports" loading="eager"></iframe>
+      </div>
+    </section>
+  </article>
+  </div>
+  
+  <p class="project-related">Related: <a href="#employee-portal-2">Employee Portal 2.0 — guard-facing portal</a></p>
+  
+  </section><section class="version-panel" id="uniform-inventory-tracking-2" data-version-panel="uniform-inventory-tracking-2">
+  <h2 class="version-panel__title">Uniform Inventory Tracking 2.0</h2>
+  <p class="version-panel__year">2026</p>
+  <div class="project-intro"><p>Skills: Cursor · Flask · SQLite · Render · SMTP</p><p>Evolution: Version 1 provided QR checkout and alerts in Google Sheets. Uniform Inventory Tracking 2.0 lives inside the operations portal — same database as employee uniform requests, guard history, and stock-room takeouts.</p></div>
+  <div class="project-demo-flow">
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>Uniforms dashboard: SKUs tracked, total on hand, low/out counts, pending requests with pack chips, recent takeouts, and size charts — the ops home screen for uniform inventory.</p></div>
+    <section class="project-demo project-demo--dashboard">
+      <h2 class="demo-heading">Uniforms dashboard</h2>
+      <p class="demo-note">Staff → Uniforms → Dashboard.</p>
+      <div class="demo-frame-wrap">
+        <iframe data-src="../demos/operations-portal/index.html?v=23&amp;view=uniforms&amp;uniformTab=dashboard" title="Uniforms dashboard" loading="eager"></iframe>
+      </div>
+    </section>
+  </article>
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>Inventory module: Full SKU table with starting/restock/takeout/adjust columns, reorder thresholds, restock log, takeout log, and a secret stock-room QR link for no-login checkout from the Verona uniform room.</p></div>
+    <section class="project-demo project-demo--inventory">
+      <h2 class="demo-heading">Inventory table</h2>
+      <p class="demo-note">Full SKU grid with filters and adjust actions.</p>
+      <div class="demo-frame-wrap">
+        <iframe data-src="../demos/operations-portal/index.html?v=23&amp;view=uniforms&amp;uniformTab=inventory" title="Inventory table" loading="eager"></iframe>
+      </div>
+    </section>
+  </article>
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>Portal integration: When guards submit uniform requests, HR sees them in the portal queue. Purple rows are special order. Red marks a previously issued sweater or jacket so staff do not double-issue.</p><p>Sweater rules: Only certain sites can request a sweater in the employee portal. Guards get one sweater and one jacket; the form explains the policy and HR can review exceptions in the notes.</p></div>
+    <section class="project-demo">
+      <h2 class="demo-heading">Portal submissions queue</h2>
+      <p class="demo-note">Purple rows = special order. Red = previously issued sweater or jacket.</p>
+      <div class="demo-frame-wrap">
+        <iframe data-src="../demos/operations-portal/index.html?v=23&amp;view=list&amp;form_type=uniform" title="Portal submissions queue" loading="eager"></iframe>
+      </div>
+    </section>
+  </article>
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>Employee form: Guards submit uniform requests from the employee portal — site picker, armed/unarmed, reason, item sizes with out-of-stock labels, and sweater field for eligible sites only. Submissions land in the admin portal queue.</p></div>
+    <section class="project-demo">
+      <h2 class="demo-heading">Employee uniform request form</h2>
+      <p class="demo-note">Submissions are simulated.</p>
+      <div class="demo-frame-wrap">
+        <iframe data-src="../demos/employee-portal-2/index.html?v=5&amp;view=uniform-form" title="Employee uniform request form" loading="eager"></iframe>
+      </div>
+    </section>
+  </article>
+  </div>
+  <div class="project-outro"><p>Stock alert emails: When inventory newly hits low or out of stock, the system emails Office Administrator automatically with a branded alert listing affected sizes. Seasonal items respect in-season rules so winter skully alerts do not fire in July.</p><p>How I used AI: Cursor helped wire inventory mutations to alert checks, portal row highlighting, and sweater site logic. I owned thresholds, eligible sites, and the HR workflow.</p></div>
+  <p class="project-related">Related: <a href="#uniform-inventory-tracking">Uniform Inventory Tracking (v1) — Google Sheets &amp; AppSheet</a></p>
+  
+  <section class="project-gallery project-gallery--systems">
+    <div class="gallery-sections-row">
+    <div class="gallery-section">
+      <h2 class="gallery-section-title">Low &amp; out-of-stock email alerts</h2>
+      <figure class="project-image project-image--email">
+        <div class="uniform-email-preview" role="img" aria-label="Sample uniform stock alert email">
+          <div style="max-width:640px;margin:0 auto 1rem;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff;font-family:Segoe UI,Helvetica,Arial,sans-serif;">
+            <div style="padding:0.75rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:0.82rem;color:#64748b;">
+              <div><strong style="color:#0f172a;">From:</strong> Sterling Operations Portal</div>
+              <div><strong style="color:#0f172a;">Subject:</strong> Uniform Stock alert — 1 out, 3 low</div>
+            </div>
+          </div>
+          <div style="margin:0;padding:0;background:#eef2f7;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#0f172a;border-radius:12px;overflow:hidden;">
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td align="center" style="padding:32px 16px;">
+                  <table width="560" cellpadding="0" cellspacing="0" role="presentation"
+                         style="width:100%;max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(10,22,40,0.08);border-collapse:collapse;">
+                    <tr>
+                      <td style="background:linear-gradient(135deg,#0a1628 0%,#1e3a5f 100%);padding:32px 28px;text-align:center;">
+                        <p style="margin:0 0 10px;font-size:24px;font-weight:700;line-height:1.3;color:#ffffff;">Uniform Inventory Alert</p>
+                        <p style="margin:0;font-size:15px;font-weight:700;line-height:1.5;color:#ffffff;">The following in-season items need attention.</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding:28px 32px 24px;">
+                        <h2 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#dc2626;">Out of stock</h2>
+                        <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;font-size:15px;border-collapse:collapse;">
+                          <tr>
+                            <td style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
+                              <span style="font-weight:600;color:#0f172a;">Long sleeve shirt</span>
+                              <span style="color:#64748b;"> — 2XL</span>
+                            </td>
+                            <td align="right" style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;white-space:nowrap;">0 on hand</td>
+                          </tr>
+                        </table>
+                        <h2 style="margin:24px 0 8px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#d97706;">Low stock</h2>
+                        <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;font-size:15px;border-collapse:collapse;">
+                          <tr>
+                            <td style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
+                              <span style="font-weight:600;color:#0f172a;">Short sleeve shirt</span>
+                              <span style="color:#64748b;"> — L</span>
+                            </td>
+                            <td align="right" style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;white-space:nowrap;">4 on hand</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
+                              <span style="font-weight:600;color:#0f172a;">Pants</span>
+                              <span style="color:#64748b;"> — 34</span>
+                            </td>
+                            <td align="right" style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;white-space:nowrap;">6 on hand</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
+                              <span style="font-weight:600;color:#0f172a;">Winter skully</span>
+                              <span style="color:#64748b;"> — One size</span>
+                            </td>
+                            <td align="right" style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;white-space:nowrap;">3 on hand</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 32px 32px;">
+                        <p style="margin:0;font-size:14px;line-height:1.5;color:#64748b;">
+                          View full inventory in the admin site under
+                          <strong style="color:#1e3a5f;">Uniforms → Inventory</strong>.
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <p style="margin:1rem 0 0;font-size:0.82rem;color:#666;text-align:center;">Sent to Office Administrator when a SKU newly crosses its reorder threshold</p>
+        </div>
+        <figcaption>Automated SMTP alert when inventory newly hits low or out of stock — same template as production</figcaption>
+      </figure>
+    </div>
+    <div class="gallery-section">
+      <h2 class="gallery-section-title">Portal queue highlighting</h2>
+      <figure class="project-image project-image--dashboard">
+        <div style="border:1px solid #e8e8e8;border-radius:12px;overflow:hidden;background:#fff;font-family:Segoe UI,Helvetica,Arial,sans-serif;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;padding:0.85rem 1rem;background:#f8fafc;border-bottom:1px solid #e8e8e8;font-size:0.82rem;color:#666;">
+            <span><span style="display:inline-block;width:0.7rem;height:0.7rem;border-radius:0.15rem;margin-right:0.35rem;background:#7c3aed;vertical-align:-0.1rem;"></span> Special order</span>
+            <span><span style="display:inline-block;width:0.7rem;height:0.7rem;border-radius:0.15rem;margin-right:0.35rem;background:#dc2626;vertical-align:-0.1rem;"></span> Previously Issued Item</span>
+          </div>
+          <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="text-align:left;padding:0.65rem 1rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:#666;">Employee</th>
+                <th style="text-align:left;padding:0.65rem 1rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:#666;">Site</th>
+                <th style="text-align:left;padding:0.65rem 1rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:#666;">Flags</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:rgba(124,58,237,0.12);">
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Maria Santos</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">ShopRite Verona</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;"></td>
+              </tr>
+              <tr style="background:rgba(220,38,38,0.12);">
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">James Rivera</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Citizens Bank Newark</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;"><span style="display:inline-block;padding:0.15rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;background:#dc2626;color:#fff;">Sweater</span></td>
+              </tr>
+              <tr>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Tyler Brooks</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;">Newark Academy</td>
+                <td style="padding:0.75rem 1rem;border-top:1px solid #e8e8e8;"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Purple = special order. Red = previously issued sweater or jacket — prevents double-issuing.</figcaption>
+      </figure>
+    </div>
+    </div>
+  </section>
+  </section><section class="version-panel" id="employee-portal-2" data-version-panel="employee-portal-2">
+  <h2 class="version-panel__title">Employee Portal 2.0</h2>
+  <p class="version-panel__year">2026</p>
+  <div class="project-intro"><p>Skills: Cursor · ChatGPT · Prompt Engineering · Flask · SQLite · Render</p><p>The challenge: The original Google Sites portal couldn&#x27;t support a dynamic pay calendar, guard-facing incident reporting, structured form routing with file uploads, or an admin review queue tied to company data.</p><p>My approach: I&#x27;m not a traditional developer — I use AI as a build partner. I scoped requirements with HR and ops, designed the UX, and iteratively built Employee Portal 2.0 in Cursor — then deployed it on its own live domain alongside the operations admin.</p></div>
+  <div class="project-demo-flow">
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>What&#x27;s included: Biweekly pay calendar, office map and FAQs, 7 employee request forms (each with production-style fields and file uploads where applicable), guard-facing incident reports, QR stock-room takeout, site-specific QR logs (Wayne Mall and Castle Ridge), and email notifications on every submission — all connected to the same database as SORA, uniforms, and billing.</p></div>
+    <section class="project-demo">
+      <h2 class="demo-heading">Try the employee portal</h2>
+      <p class="demo-note">Submissions are simulated. Sample data only.</p>
+      <div class="demo-frame-wrap">
+        <iframe data-src="../demos/employee-portal-2/index.html?v=5" title="Try the employee portal" loading="lazy"></iframe>
+      </div>
+    </section>
+  </article>
+  <article class="project-demo-step">
+    <div class="project-demo-step__text"><p>Guards submit uniform requests from the employee portal — site picker, armed/unarmed, reason, item sizes with out-of-stock labels, and a sweater field for eligible sites only. Essex Green is a regular site; Newark Academy is sweater-eligible in this demo.</p></div>
+    <section class="project-demo">
+      <h2 class="demo-heading">Uniform request form</h2>
+      <p class="demo-note">Select Newark Academy in the site picker to reveal the sweater size field.</p>
+      <div class="demo-frame-wrap">
+        <iframe data-src="../demos/employee-portal-2/index.html?v=5&amp;view=uniform-form" title="Uniform request form" loading="eager"></iframe>
+      </div>
+    </section>
+  </article>
+  </div>
+  <div class="project-outro"><p>Why this matters: This project shows how someone with operations and IT knowledge can ship production software by combining clear problem-solving with AI-assisted development — not by writing every line of code from scratch.</p></div>
+  <p class="project-related">Related: <a href="#operations-portal">Operations Portal — admin dashboard &amp; submission queue</a></p>
+  
+  </section><section class="version-panel" id="uniform-inventory-tracking" data-version-panel="uniform-inventory-tracking">
+  <h2 class="version-panel__title">Uniform Inventory Tracking</h2>
+  <p class="version-panel__year">2025</p>
+  <div class="project-text"><p>Skills: ChatGPT · Google Apps Script · AppSheet · Google Sheets · QR</p><p>The problem: Uniform checkout was manual and error-prone — no real-time visibility into stock levels or who took what.</p><p>What I built: A Google Sheets tracker with automated low-stock email alerts, a mobile AppSheet app for QR-based checkouts, and a Python script (written with ChatGPT) to generate printable QR labels.</p><p>How I used AI: ChatGPT helped write and debug Apps Script and Python. I defined the workflow and requirements; AI accelerated the code and documentation.</p><p>Outcome: Employees scan and submit takeouts from the uniform room. Admin staff get live inventory oversight and alerts before items run out.</p></div>
+  <p class="project-related">Related: <a href="#uniform-inventory-tracking-2">Uniform Inventory Tracking 2.0 — operations portal module</a></p>
+  
+  <section class="project-gallery project-gallery--systems">
+    <figure class="project-image project-image--dashboard">
+      <div class="browser-frame">
+        <div class="browser-frame-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-frame-title">Uniform Inventory · Google Sheets</span>
+        </div>
+        <div class="browser-frame-body">
+          <img src="../images/uniform-inventory-tracking/uniform-inventory-tracking-0.png" alt="Live inventory dashboard with color-coded sizes and low-stock alerts" loading="lazy">
+        </div>
+      </div>
+      <figcaption>Live inventory dashboard with color-coded sizes and low-stock alerts</figcaption>
+    </figure>
+    <div class="gallery-section">
+      <h2 class="gallery-section-title">AppSheet mobile app</h2>
+      <div class="mobile-screenshots">
+      <figure class="project-image project-image--mobile">
+        <div class="phone-frame">
+          <img src="../images/uniform-inventory-tracking/uniform-inventory-tracking-1.jpg" alt="AppSheet · Inventory view" loading="lazy">
+        </div>
+        <figcaption>AppSheet · Inventory view</figcaption>
+      </figure>
+      <figure class="project-image project-image--mobile">
+        <div class="phone-frame">
+          <img src="../images/uniform-inventory-tracking/uniform-inventory-tracking-2.jpg" alt="AppSheet · Checkout form" loading="lazy">
+        </div>
+        <figcaption>AppSheet · Checkout form</figcaption>
+      </figure>
+      <figure class="project-image project-image--mobile">
+        <div class="phone-frame">
+          <img src="../images/uniform-inventory-tracking/uniform-inventory-tracking-3.jpg" alt="AppSheet · QR checkout" loading="lazy">
+        </div>
+        <figcaption>AppSheet · QR checkout</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  </section><section class="version-panel" id="employee-portal" data-version-panel="employee-portal">
+  <h2 class="version-panel__title">Employee Portal</h2>
+  <p class="version-panel__year">2025</p>
+  <div class="project-text"><p>Skills: Google Sites · Google Forms · Google Sheets</p><p>A modern, mobile-friendly Google Site that consolidates essential company resources for employees in one place — from pay schedules to HR forms.</p><p>Form Submissions: Integrated Google Forms for ID card requests, personal info updates, and onboarding data.</p><p>Reduced back-and-forth with HR and management by streamlining common employee requests.</p></div>
+  
+  
+  <section class="project-gallery project-gallery--systems">
+    <figure class="project-image project-image--dashboard">
+      <div class="browser-frame">
+        <div class="browser-frame-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-frame-title">Sterling Employee Portal</span>
+        </div>
+        <div class="browser-frame-body">
+          <img src="../images/employee-portal/employee-portal-0.gif" alt="Google Sites home page — pay calendar, FAQs, and quick links" loading="lazy">
+        </div>
+      </div>
+      <figcaption>Google Sites home page — pay calendar, FAQs, and quick links</figcaption>
+    </figure>
+    <figure class="project-image project-image--dashboard">
+      <div class="browser-frame">
+        <div class="browser-frame-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-frame-title">Request Forms</span>
+        </div>
+        <div class="browser-frame-body">
+          <img src="../images/employee-portal/employee-portal-1.png" alt="Embedded Google Forms for employee requests" loading="lazy">
+        </div>
+      </div>
+      <figcaption>Embedded Google Forms for employee requests</figcaption>
+    </figure>
+  </section>
+  </section>
+  </div></main>
+  <footer class="site-footer">
+    <p>&copy; Gia Martini</p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@
   "phone": "(973) 809-1464",
   "siteUrl": "https://giamart.github.io/giamartini-portfolio",
   "formspreeId": "xdaqvkya",
-  "resume": "resume/Giavanna-Martini-Resume.pdf",
+  "resume": "resume/Giavanna-Martini-Resume.pdf?v=20261210",
   "about": {
     "bio": "Hi, I'm Gia Martini — a Digital Transformation & Systems Coordinator who designs clean visuals and builds practical systems that solve real business problems.\n\nI hold an MBA in Information Technology Management and a B.S.B. in Sports Management & Marketing from Seton Hall University. At Sterling Securities, I identify operational problems, design the solution, and use AI tools — especially Cursor and ChatGPT — to build and iterate on employee portals, inventory systems, and internal workflows.\n\nI'm not a traditional developer. I'm a problem-solver who knows how to work with AI: writing clear prompts, reviewing output, testing in production, and refining until it works. That approach took me from Google Sites and AppSheet to a full custom employee portal deployed on a live domain.",
     "education": {
@@ -472,11 +472,22 @@
       ]
     },
     {
+      "slug": "sterling-edge",
+      "title": "Sterling Edge",
+      "category": "systems",
+      "year": "2026",
+      "order": 8,
+      "thumbnail": "images/operations-portal/cover.png",
+      "text": [],
+      "images": []
+    },
+    {
       "slug": "operations-portal",
       "title": "Operations Portal",
       "category": "systems",
       "year": "2026",
       "order": 6,
+      "hidden": true,
       "thumbnail": "images/operations-portal/cover.png",
       "text": [],
       "images": []
@@ -499,6 +510,7 @@
       "category": "systems",
       "year": "2026",
       "order": 5,
+      "hidden": true,
       "thumbnail": "images/uniform-inventory-tracking-2/cover.png",
       "text": [],
       "images": []
@@ -509,6 +521,7 @@
       "category": "systems",
       "year": "2026",
       "order": 4,
+      "hidden": true,
       "thumbnail": "images/employee-portal-2/cover.png",
       "text": [],
       "images": []
@@ -544,6 +557,7 @@
       "category": "systems",
       "year": "2025",
       "order": 3,
+      "hidden": true,
       "thumbnail": "images/uniform-inventory-tracking/cover.png",
       "text": [],
       "images": [
@@ -571,6 +585,7 @@
       "category": "systems",
       "year": "2025",
       "order": 2,
+      "hidden": true,
       "thumbnail": "images/employee-portal/cover.png",
       "text": [],
       "images": [
@@ -581,21 +596,6 @@
         {
           "alt": "",
           "src": "images/employee-portal/employee-portal-1.png"
-        }
-      ]
-    },
-    {
-      "slug": "scheduling-automation",
-      "title": "Scheduling Automation",
-      "category": "systems",
-      "year": "2025",
-      "order": 1,
-      "thumbnail": "images/scheduling-automation/cover.png",
-      "text": [],
-      "images": [
-        {
-          "alt": "",
-          "src": "images/scheduling-automation/scheduling-automation-0.png"
         }
       ]
     }

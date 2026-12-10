@@ -5,8 +5,8 @@
   --sterling-muted: #64748b;
   --sterling-bg: #eef2f7;
   --sterling-border: rgba(30, 58, 95, 0.12);
-  --font-serif: "Libre Baskerville", Georgia, serif;
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-serif: "Manrope", "Segoe UI", sans-serif;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
 }
 
 body {
@@ -15,12 +15,14 @@ body {
   flex-direction: column;
   background: linear-gradient(180deg, #f8fafc 0%, var(--sterling-bg) 100%);
   font-family: var(--font-sans);
+  letter-spacing: -0.011em;
   color: #0f172a;
 }
 
 h1, h2, h3 {
-  font-family: var(--font-serif);
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .demo-banner {
@@ -384,6 +386,43 @@ h1, h2, h3 {
   background: #dc2626;
   color: #fff;
   font-size: 0.68rem;
+}
+
+.portal-color-key {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background: #fff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: #334155;
+}
+
+.portal-color-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.portal-color-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.portal-color-swatch--special {
+  background: #7c3aed;
+}
+
+.portal-color-swatch--issued {
+  background: #dc2626;
 }
 
 .portal-legend .badge-sweater-issued {
@@ -1076,4 +1115,113 @@ h1, h2, h3 {
   height: 100%;
   background: #22c55e;
   border-radius: inherit;
+}
+
+.report-sample-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.report-sample-grid > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.report-sample-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--sterling-muted);
+  margin-bottom: 0.4rem;
+}
+
+.report-pdf-page {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #111;
+  border: 1px solid #94a3b8;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  padding: 0.85rem 0.9rem 0.7rem;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.report-pdf-head {
+  text-align: center;
+  margin-bottom: 0.45rem;
+}
+
+.report-pdf-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.report-pdf-page h3 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0.45rem 0 0.2rem;
+}
+
+.report-pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.15rem;
+}
+
+.report-pdf-table td {
+  border: 1px solid #111;
+  padding: 0.18rem 0.3rem;
+  vertical-align: top;
+}
+
+.report-pdf-details-label {
+  font-weight: 700;
+  margin: 0.45rem 0 0.15rem;
+}
+
+.report-pdf-details {
+  flex: 1 1 auto;
+  margin: 0;
+  min-height: 3.2rem;
+  border: 1px solid #111;
+  padding: 0.3rem 0.4rem;
+}
+
+.report-pdf-signs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 0.7rem;
+}
+
+.report-pdf-signs span {
+  display: block;
+  border-bottom: 1px solid #111;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  padding-bottom: 0.05rem;
+}
+
+.report-pdf-notice {
+  margin: 0.55rem 0 0;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 640px) {
+  .report-sample-grid {
+    grid-template-columns: 1fr;
+  }
 }

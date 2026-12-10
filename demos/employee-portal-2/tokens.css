@@ -10,8 +10,8 @@
   --sterling-muted: #64748b;
   --sterling-border: rgba(30, 58, 95, 0.12);
   --sterling-shadow: 0 4px 24px rgba(10, 22, 40, 0.08);
-  --font-serif: "Libre Baskerville", "Times New Roman", serif;
-  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: "Manrope", "Segoe UI", sans-serif;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
 }
 
 body {
@@ -21,11 +21,13 @@ body {
   background: linear-gradient(180deg, #f8fafc 0%, var(--sterling-bg) 100%);
   color: var(--sterling-text);
   font-family: var(--font-sans);
+  letter-spacing: -0.011em;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .btn-primary {
@@ -51,7 +53,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .brand-subtitle {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-left: 1px solid rgba(125, 211, 252, 0.25);
+  padding-left: 1rem;
+  margin-left: 0.15rem;
 }
